@@ -1165,20 +1165,24 @@
         // Carga pública del catálogo desde GitHub (productos.json) para todos los visitantes
         async function cargarCatalogoDesdeNubeOStorage() {
             const { usuario, repo, rama } = obtenerDatosRepoActual();
+            const fuentes = [`./${CONFIG_SITIO.archivoProductosJson}?t=${Date.now()}`];
             if (usuario && repo) {
+                fuentes.push(`https://raw.githubusercontent.com/${usuario}/${repo}/${rama}/${CONFIG_SITIO.archivoProductosJson}?t=${Date.now()}`);
+            }
+
+            for (const urlFuente of fuentes) {
                 try {
-                    const urlRaw = `https://raw.githubusercontent.com/${usuario}/${repo}/${rama}/${CONFIG_SITIO.archivoProductosJson}?t=${Date.now()}`;
-                    const resp = await fetch(urlRaw);
+                    const resp = await fetch(urlFuente, { cache: "no-store" });
                     if (resp.ok) {
                         const datosNube = await resp.json();
-                        if (Array.isArray(datosNube)) {
+                        if (Array.isArray(datosNube) && datosNube.length > 0) {
                             catalogoProductos = datosNube;
                             localStorage.setItem("catalogo_hyt_v1", JSON.stringify(catalogoProductos));
                             return;
                         }
                     }
                 } catch (e) {
-                    // Si todavía no existe productos.json en el repo, usa respaldo local
+                    // Continúa con la siguiente fuente
                 }
             }
 
@@ -1206,8 +1210,8 @@
             }
         }
 
-        // Publica automáticamente el catálogo en productos.json dentro de tu repositorio GitHub
-        async function publicarEnGitHubAhora() {
+        // Publica automáticamente el catálogo en productos.json dentro de tu repositorio GitHub (sin caché de SHA)
+        async function publicarEnGitHubAhora(reintento = 0) {
             const { usuario, repo, rama, token } = obtenerDatosRepoActual();
             if (!usuario || !repo || !token) {
                 cambiarTabAdmin("nube");
@@ -1222,7 +1226,8 @@
                 const apiUrl = `https://api.github.com/repos/${usuario}/${repo}/contents/${CONFIG_SITIO.archivoProductosJson}`;
                 let shaActual = null;
 
-                const getResp = await fetch(`${apiUrl}?ref=${rama}`, {
+                const getResp = await fetch(`${apiUrl}?ref=${rama}&t=${Date.now()}`, {
+                    cache: "no-store",
                     headers: {
                         "Authorization": `Bearer ${token}`,
                         "Accept": "application/vnd.github+json"
@@ -1237,7 +1242,7 @@
                 const contenidoBase64 = btoa(unescape(encodeURIComponent(contenidoJson)));
 
                 const bodyPayload = {
-                    message: `Actualización automática catálogo Hogar y Tecnología (${new Date().toLocaleString("es-AR")})`,
+                    message: `Actualización catálogo Hogar y Tecnología (${new Date().toLocaleString("es-AR")})`,
                     content: contenidoBase64,
                     branch: rama
                 };
@@ -1245,6 +1250,7 @@
 
                 const putResp = await fetch(apiUrl, {
                     method: "PUT",
+                    cache: "no-store",
                     headers: {
                         "Authorization": `Bearer ${token}`,
                         "Accept": "application/vnd.github+json",
@@ -1252,6 +1258,10 @@
                     },
                     body: JSON.stringify(bodyPayload)
                 });
+
+                if (putResp.status === 409 && reintento < 2) {
+                    return await publicarEnGitHubAhora(reintento + 1);
+                }
 
                 if (!putResp.ok) {
                     const errData = await putResp.json();
