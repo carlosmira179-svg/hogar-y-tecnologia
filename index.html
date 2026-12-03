@@ -47,9 +47,9 @@
             whatsappTextoMostrar: "381-5263878",
             instagramUrl: "https://www.instagram.com/", // Reemplazar con tu URL exacta de Instagram
             tiktokUrl: "https://www.tiktok.com/",       // Reemplazar con tu URL exacta de TikTok
-            logoUrl: "./logo.jpeg",
+            logoUrl: "./logo.png",
             // Pegá aquí el enlace de tu video de YouTube (normal, Short o embed) o la ruta a un .mp4 local
-            videoPresentacionUrl: "",
+            videoPresentacionUrl: "https://youtu.be/XNKnFlMwlAA",
             // Contraseña para acceder al Panel Oculto (Ctrl + Shift + A o triple clic en el logo)
             passwordAdmin: "6734-asqw",
             tiempoRotacionHeroMs: 8500,
@@ -310,7 +310,7 @@
                 
                 <!-- Izquierda: Logo Redondo (Triple clic abre panel admin en móvil/PC) -->
                 <div class="flex items-center shrink-0">
-                    <button type="button" id="btn-logo-admin" onclick="registrarClicLogo()" title="Hogar y Tecnología" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-[3px] border-cyan-400 shadow-lg shadow-blue-950/60 overflow-hidden bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105 focus:outline-none">
+                    <button type="button" id="btn-logo-admin" onclick="registrarClicLogo()" title="Hogar y Tecnología" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-[3px] border-cyan-400 shadow-lg shadow-blue-950/60 overflow-hidden bg-transparent flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105 focus:outline-none">
                         <div id="logo-wrapper" class="w-full h-full flex items-center justify-center">
                             <!-- SVG Vectorial idéntico a tu logo como respaldo automático -->
                             <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Logo Hogar y Tecnología">
@@ -376,6 +376,9 @@
                     <button type="button" onclick="abrirModalCategorias()" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-medium text-white hover:bg-white/15 transition">
                         Categorías
                     </button>
+                    <button type="button" onclick="abrirModal('modal-salir')" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-semibold text-rose-300 hover:bg-rose-500/20 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i> Salir
+                    </button>
                 </nav>
 
                 <!-- Botones Rápidos Móvil / Tablet (Buscador + Menú Hamburguesa) -->
@@ -406,6 +409,9 @@
                     </button>
                     <button type="button" onclick="cerrarMenuMovil(); abrirModalCategorias()" class="px-4 py-3 rounded-xl text-white font-medium hover:bg-white/10 flex items-center gap-3 text-left">
                         <i class="fa-solid fa-layer-group text-cyan-400 w-5"></i> Categorías
+                    </button>
+                    <button type="button" onclick="cerrarMenuMovil(); abrirModal('modal-salir')" class="px-4 py-3 rounded-xl text-rose-300 font-semibold hover:bg-rose-500/15 flex items-center gap-3 text-left">
+                        <i class="fa-solid fa-right-from-bracket text-rose-400 w-5"></i> Salir
                     </button>
                 </div>
             </div>
@@ -724,6 +730,33 @@
                     </a>
                 </li>
             </ul>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CONFIRMACIÓN PARA SALIR DE LA PÁGINA (SÍ / NO)               -->
+    <!-- ===================================================================== -->
+    <div id="modal-salir" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center relative">
+            <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+
+            <h3 class="font-bitter font-bold text-xl sm:text-2xl text-slate-900">
+                ¿Deseás salir de Hogar y Tecnología?
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Confirmá si querés abandonar definitivamente la página o continuar explorando nuestras ofertas.
+            </p>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <button type="button" onclick="confirmarSalidaDefinitiva()" class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition">
+                    Sí, salir
+                </button>
+                <button type="button" onclick="cerrarModal('modal-salir')" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                    No, continuar
+                </button>
+            </div>
         </div>
     </div>
 
@@ -1488,7 +1521,7 @@
                     </div>
                     <div class="px-4 pb-4 pt-1">
                         <a href="${prod.linkAfiliado}" onclick="registrarSalidaAMercadoLibre('${tituloEscapado}')" target="_blank" rel="noopener noreferrer nofollow" class="w-full py-2.5 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
-                            <span>Ver en Mercado Libre</span>
+                            <span>Consultar + / Comprar</span>
                             <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                         </a>
                     </div>
@@ -1728,7 +1761,7 @@
                         </div>
                     </div>
                     <a href="${prod.linkAfiliado}" onclick="registrarSalidaAMercadoLibre('${tituloEscapado}')" target="_blank" rel="noopener noreferrer nofollow" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shrink-0 transition flex items-center gap-1.5">
-                        <span>Ver en ML</span>
+                        <span>Consultar + / Comprar</span>
                         <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                     </a>
                 </div>
@@ -2108,8 +2141,31 @@
             document.getElementById("menu-movil").classList.add("hidden");
         }
 
+        function confirmarSalidaDefinitiva() {
+            try {
+                window.close();
+            } catch (e) {}
+
+            // Si el navegador bloquea window.close() por seguridad en pestañas abiertas manualmente,
+            // se muestra una pantalla de despedida limpia con opción de volver cuando quiera.
+            setTimeout(() => {
+                document.body.innerHTML = `
+                    <div class="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-blue-600/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-hand-peace"></i>
+                        </div>
+                        <h1 class="font-bitter font-bold text-2xl sm:text-3xl">¡Gracias por visitar Hogar y Tecnología!</h1>
+                        <p class="mt-2 text-sm text-slate-400 max-w-md">Ya podés cerrar esta pestaña o ventana con tranquilidad. Cuando quieras volver, te esperamos.</p>
+                        <button type="button" onclick="window.location.reload()" class="mt-6 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold transition">
+                            Volver a entrar
+                        </button>
+                    </div>
+                `;
+            }, 150);
+        }
+
         window.addEventListener("click", (e) => {
-            ["modal-contacto", "modal-buscador", "modal-categorias", "modal-agotados", "modal-login-admin"].forEach(id => {
+            ["modal-contacto", "modal-buscador", "modal-categorias", "modal-agotados", "modal-login-admin", "modal-salir"].forEach(id => {
                 if (e.target.id === id) cerrarModal(id);
             });
         });
