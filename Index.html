@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hogar y Tecnología | Ofertas y Recomendaciones en Mercado Libre Argentina</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Bitter (Títulos) e Inter (Lectura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome para iconos limpios y reconocibles -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        bitter: ['Bitter', 'Georgia', 'serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#0044CC',
+                            cyan: '#00D4FF',
+                            dark: '#0A192F',
+                            gold: '#FFB800',
+                            meli: '#FFE600',
+                            meliBlue: '#2D3277'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- CONFIGURACIÓN CENTRALIZADA PARA CARLOS (EDITAR AQUÍ TUS LINKS Y FOTOS) -->
+    <!-- ===================================================================== -->
+    <script>
+        const CONFIG_SITIO = {
+            whatsappNumero: "5493815263878",
+            whatsappTextoMostrar: "381-5263878",
+            instagramUrl: "https://www.instagram.com/", // Reemplazar con tu URL exacta de Instagram
+            tiktokUrl: "https://www.tiktok.com/",       // Reemplazar con tu URL exacta de TikTok
+            logoUrl: "./logo.jpeg",
+            // Pegá aquí el enlace de tu video de YouTube (normal, Short o embed) o la ruta a un .mp4 local
+            videoPresentacionUrl: "https://youtu.be/XNKnFlMwlAA",
+            // Contraseña para acceder al Panel Oculto (Ctrl + Shift + A o triple clic en el logo)
+            passwordAdmin: "6734-asqw",
+            tiempoRotacionHeroMs: 8500,
+            // Sincronización automática con GitHub (se configura visualmente dentro del Panel Oculto)
+            githubUsuario: "",
+            githubRepo: "hogar-y-tecnologia",
+            githubRama: "main",
+            archivoProductosJson: "productos.json"
+        };
+
+        // 6 ESCENAS EN FUNDIDO SUAVE EN EL ORDEN EXACTO DE TUS ARCHIVOS (NOMBRES LIMPIOS SIN ESPACIOS NI SÍMBOLOS)
+        const ESCENAS_HERO = [
+            {
+                imagen: "./escena1.jpg",
+                fallback: "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=1920&q=80",
+                posicion: "center 20%",
+                subtituloPrincipal: "Lo mejor en artículos del Hogar y Tecnología pensados para vos...!",
+                subtituloSecundario: "Productos utiles, probados y con envio rapido en Mercado libre Argentina",
+                etiqueta: "Cine en Casa & Entretenimiento 3D"
+            },
+            {
+                imagen: "./escena2.jpg",
+                fallback: "https://images.unsplash.com/photo-1524678606370-a47ad25cb82a?auto=format&fit=crop&w=1920&q=80",
+                posicion: "center 15%",
+                subtituloPrincipal: "Sonido envolvente y confort para disfrutar cada momento en tu sillón...!",
+                subtituloSecundario: "Auriculares inalámbricos, audio Hi-Fi y gadgets seleccionados en Mercado Libre",
+                etiqueta: "Audio & Relajación"
+            },
+            {
+                imagen: "./escena3.jpg",
+                fallback: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1920&q=80",
+                posicion: "center 15%",
+                subtituloPrincipal: "Equipá tu espacio de Home Office con rendimiento y frescura...!",
+                subtituloSecundario: "Notebooks, celulares, iluminación y climatización con entrega rápida a todo el país",
+                etiqueta: "Home Office & Confort"
+            },
+            {
+                imagen: "./escena4.jpg",
+                fallback: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=1920&q=80",
+                posicion: "center 15%",
+                subtituloPrincipal: "Innovación y practicidad para compartir momentos únicos en tu cocina...!",
+                subtituloSecundario: "Freidoras de aire, licuadoras, batidoras y pequeños electrodomésticos top",
+                etiqueta: "Cocina & Familia"
+            },
+            {
+                imagen: "./escena5.jpg",
+                fallback: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=1920&q=80",
+                posicion: "center 15%",
+                subtituloPrincipal: "Potencia y herramientas confiables para cada proyecto en tu taller o jardín...!",
+                subtituloSecundario: "Taladros inalámbricos, amoladoras, maletines completos y accesorios de calidad",
+                etiqueta: "Herramientas & Taller"
+            },
+            {
+                imagen: "./escena6.jpg",
+                fallback: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1920&q=80",
+                posicion: "center 20%",
+                subtituloPrincipal: "Soluciones tecnológicas para potenciar tu oficina, equipo y reuniones...!",
+                subtituloSecundario: "Proyectores, notebooks, conectividad y equipamiento con compra 100% protegida",
+                etiqueta: "Oficina & Proyección"
+            }
+        ];
+
+        // RUBROS OFICIALES PARA EL MODAL DE CATEGORÍAS Y FILTROS
+        const CATEGORIAS_RUBROS = [
+            { nombre: "Electrónica y TV", icono: "fa-tv", desc: "Smart TV, cámaras de seguridad y gadgets" },
+            { nombre: "Audio y Auriculares", icono: "fa-headphones", desc: "Auriculares inalámbricos y parlantes Bluetooth" },
+            { nombre: "Computación y Oficina", icono: "fa-laptop", desc: "Notebooks, proyectores y accesorios Home Office" },
+            { nombre: "Cocina y Electrohogar", icono: "fa-fire-burner", desc: "Freidoras de aire, licuadoras, batidoras y aspiradoras" },
+            { nombre: "Herramientas y Jardín", icono: "fa-screwdriver-wrench", desc: "Taladros inalámbricos, amoladoras y maletines" },
+            { nombre: "Climatización y Energía", icono: "fa-fan", desc: "Ventiladores de techo, inversores e infladores auto" }
+        ];
+
+        // CATÁLOGO INICIAL DE PRODUCTOS (SE COMPLEMENTA CON LO QUE CARGUES DESDE EL PANEL OCULTO)
+        const CATALOGO_PRODUCTOS_BASE = [
+            {
+                id: "prod-1",
+                titulo: "Licuadora Philips 8 Velocidades Jarra Reforzada",
+                descripcion: "Motor de alta potencia, cuchillas de acero inoxidable y función pulsar para licuados perfectos.",
+                categoria: "Cocina y Electrohogar",
+                masBuscado: true,
+                ofertaSemana: true,
+                badge: "Más Buscado",
+                imagen: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-2",
+                titulo: "TV Sanyo 50\" Smart 4K UHD Android TV",
+                descripcion: "Imagen Ultra HD, control por voz, Netflix, YouTube y sonido envolvente para tu living.",
+                categoria: "Electrónica y TV",
+                masBuscado: true,
+                ofertaSemana: true,
+                badge: "Oferta Top",
+                imagen: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-3",
+                titulo: "Freidora de Aire Digital 5.5L Sin Aceite",
+                descripcion: "Panel táctil con 8 programas preestablecidos, canasto antiadherente y cocción rápida y saludable.",
+                categoria: "Cocina y Electrohogar",
+                masBuscado: true,
+                ofertaSemana: true,
+                badge: "Envío Rápido",
+                imagen: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-4",
+                titulo: "Taladro Atornillador Inalámbrico 20V con Maletín",
+                descripcion: "Incluye 2 baterías de litio, cargador rápido y set completo de mechas y puntas para taller y jardín.",
+                categoria: "Herramientas y Jardín",
+                masBuscado: true,
+                ofertaSemana: true,
+                badge: "Kit Completo",
+                imagen: "https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-5",
+                titulo: "Auriculares Bluetooth Vincha Tipo DJ Graves Profundos",
+                descripcion: "Batería de hasta 40 horas, almohadillas acolchadas ultra cómodas y micrófono incorporado.",
+                categoria: "Audio y Auriculares",
+                masBuscado: true,
+                ofertaSemana: true,
+                badge: "Recomendado",
+                imagen: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-6",
+                titulo: "Cámara de Seguridad Wi-Fi Exterior Visión Nocturna",
+                descripcion: "Control desde el celular, detección de movimiento, audio bidireccional y resistencia a la lluvia.",
+                categoria: "Electrónica y TV",
+                masBuscado: true,
+                ofertaSemana: true,
+                badge: "Seguridad Hogar",
+                imagen: "https://images.unsplash.com/photo-1557324232-b8917d3c3dcb?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-7",
+                titulo: "Ventilador de Techo Retráctil con Luz LED y Control",
+                descripcion: "Motor silencioso de bajo consumo, 3 tonos de luz regulables y 6 velocidades con control remoto.",
+                categoria: "Climatización y Energía",
+                masBuscado: false,
+                ofertaSemana: true,
+                badge: "Novedad",
+                imagen: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-8",
+                titulo: "Inflador Inalámbrico Portátil Digital 12V para Auto y Moto",
+                descripcion: "Corte automático al alcanzar la presión deseada, linterna LED de emergencia y batería recargable USB-C.",
+                categoria: "Climatización y Energía",
+                masBuscado: false,
+                ofertaSemana: true,
+                badge: "Infaltable Auto",
+                imagen: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-9",
+                titulo: "Notebook 15.6\" Full HD Ryzen / Intel 16GB RAM SSD 512GB",
+                descripcion: "Ideal para trabajo, estudio y oficina. Arranque ultrarrápido, teclado numérico y gran autonomía.",
+                categoria: "Computación y Oficina",
+                masBuscado: false,
+                ofertaSemana: true,
+                badge: "Home Office",
+                imagen: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-10",
+                titulo: "Parlante Bluetooth Portátil Resistente al Agua con Luces",
+                descripcion: "Sonido potente de 360°, conexión TWS para vincular dos parlantes y batería de larga duración.",
+                categoria: "Audio y Auriculares",
+                masBuscado: false,
+                ofertaSemana: true,
+                badge: "Oferta Semana",
+                imagen: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-11",
+                titulo: "Aspiradora Inalámbrica Vertical 2 en 1 Filtro HEPA",
+                descripcion: "Liviana, sin cables molestos, ideal para pisos, alfombras, sillones y el interior del vehículo.",
+                categoria: "Cocina y Electrohogar",
+                masBuscado: false,
+                ofertaSemana: true,
+                badge: "Práctica",
+                imagen: "https://images.unsplash.com/photo-1558317374-067fb5f30001?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            },
+            {
+                id: "prod-12",
+                titulo: "Inversor de Voltaje 12V a 220V con Puertos USB y Protección",
+                descripcion: "Conectá notebooks, cargadores y pequeños equipos en el auto, motorhome o cortes de luz.",
+                categoria: "Climatización y Energía",
+                masBuscado: false,
+                ofertaSemana: true,
+                badge: "Energía Móvil",
+                imagen: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80",
+                linkAfiliado: "https://www.mercadolibre.com.ar/"
+            }
+        ];
+
+        // 7 DESPLEGABLES DE "PORQUE ELEGIRNOS...?" CON TUS TEXTOS EXACTOS
+        const ACORDEON_ITEMS = [
+            {
+                titulo: "Asesoramiento, Ofertas y Busquedas",
+                contenido: "Desde Hogar y Tecnologia, te damos el asesoramiento sobre los productos que necesitas, ademas encontras ofertas semanales imperdibles , novedades de productos que llegan todas las semanas o mensualmente y tambien te ayudamos a localizar el producto que necesitas con el mejor precio, (o las alternativas para que vos elijas) y te enviamos el enlace a tu whatsapp asi directamente gestiones tu compra de la forma mas breve posible con unos pocos clicks.-"
+            },
+            {
+                titulo: "La mejor pagina para hacer compras en Argentina",
+                contenido: "Esta pagina te redirige en cada producto que elegis hacia la Web de Mercado Libre, la plataforma con mas prestigio a nivel nacional no solo a nivel de productos, servicios, atencion, y garantia en cada compra, devoluciones o cancelaciones, (de ser necesario) realmente el sitio ideal para las compras que necesites, con la mejor calidad, garantia y confianza...!"
+            },
+            {
+                titulo: "Que hacer si tu producto viene fallado",
+                contenido: "Si llegaras a tener algun inconveniente al recibir tu producto, porque te vino, con algun tipo de rotura, malfuncionamiento o no es exactamente lo que pediste, no hay ningun problema, podes gestionar con simples pasos la devolucion para cambio directo de producto o reembolso total de la compra con el envio del producto a cargo del vendedor...! "
+            },
+            {
+                titulo: "Solicitar Cancelacion, cambio o reembolso ...!",
+                contenido: "Si te arrepentiste o te equivocaste al realizar la compra, podes cancelarla (antes que el vendedor gestione el envio) ahora si el producto ya se despacho y va en camino a tu domicilio tenes la posibilidad de rechazar la compra aclarando en un breve cuestionario los motivos de la misma (si realmente no queres el articulo) ,ya sea por reemplazo del producto , porque queres el reembolso u otros motivos.!"
+            },
+            {
+                titulo: "Garantia de 30 dias para devolver el producto",
+                contenido: "La garantia, por la compra de cada producto te cubre durante 30 dias ,(a partir de la compra) para gestionar ,el cambio o reembolso de tu compra...!"
+            },
+            {
+                titulo: "Pago Seguro y entrega asegurada...",
+                contenido: "Cada transaccion entre vendedor y cliente esta monitoreada por un departamento especial de Mercado libre, donde a partir del pago del producto el dinero no se libera al vendedor hasta que el cliente no lo recibe y da el Ok en la app o pagina y confirma haber recibido el producto , y en forma opcional puntuar al vendedor por conformidad tanto del producto como la atencion...!"
+            },
+            {
+                titulo: "Clientes conformes y felices...!",
+                contenido: "De esta manera y por lo anteriormente descripto estan cubiertas todas las eventualidades que pudieran darse tanto en el momento de la compra, el proceso del envio y finalmente la entrega y verificacion del producto ya en manos del cliente , logrando que todo el proceso ,desde el primer click de la compra en la app o la web, den como resultado una experiencia totalmente positiva en el cliente tanto en atencion, como el la conformidad que se logra con la solucion brindada en cada caso.-"
+            }
+        ];
+    </script>
+
+    <!-- ===================================================================== -->
+    <!-- 1. PANTALLA DE INICIO (HERO 90% DE LA PANTALLA + HEADER + FUNDIDOS)    -->
+    <!-- ===================================================================== -->
+    <section id="inicio" class="relative w-full h-[90vh] min-h-[620px] overflow-hidden bg-slate-900 select-none">
+        
+        <!-- Contenedor de las 6 imágenes de fondo en rotación con fundido suave -->
+        <div id="hero-slides-container" class="absolute inset-0 w-full h-full">
+            <!-- Se inyecta dinámicamente vía JS -->
+        </div>
+
+        <!-- Gradientes oscuros sutiles para garantizar lectura impecable del header y subtítulos -->
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-950/85 via-slate-950/35 to-slate-950/90 pointer-events-none"></div>
+
+        <!-- BARRA DE NAVEGACIÓN SUPERIOR SOBRE LA IMAGEN PRINCIPAL -->
+        <header class="relative z-30 w-full px-4 sm:px-6 lg:px-10 pt-4 pb-3">
+            <div class="max-w-[1440px] mx-auto flex items-center justify-between gap-4">
+                
+                <!-- Izquierda: Logo Redondo (Triple clic abre panel admin en móvil/PC) -->
+                <div class="flex items-center shrink-0">
+                    <button type="button" id="btn-logo-admin" onclick="registrarClicLogo()" title="Hogar y Tecnología" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full border-[3px] border-cyan-400 shadow-lg shadow-blue-950/60 overflow-hidden bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center shrink-0 transition-transform duration-300 hover:scale-105 focus:outline-none">
+                        <div id="logo-wrapper" class="w-full h-full flex items-center justify-center">
+                            <!-- SVG Vectorial idéntico a tu logo como respaldo automático -->
+                            <svg viewBox="0 0 120 120" class="w-full h-full" aria-label="Logo Hogar y Tecnología">
+                                <defs>
+                                    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#0055EE"/>
+                                        <stop offset="100%" stop-color="#002277"/>
+                                    </linearGradient>
+                                    <linearGradient id="swooshGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#FFEE00"/>
+                                        <stop offset="60%" stop-color="#FF7700"/>
+                                        <stop offset="100%" stop-color="#FF3300"/>
+                                    </linearGradient>
+                                </defs>
+                                <circle cx="60" cy="60" r="58" fill="url(#bgGrad)"/>
+                                <path d="M 22 25 A 48 48 0 0 0 50 105 L 47 100 A 43 43 0 0 1 22 25 Z" fill="url(#swooshGrad)"/>
+                                <path d="M 24 44 L 54 22 L 84 44" fill="none" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="49" y="34" width="4" height="4" fill="#FFFFFF"/>
+                                <rect x="55" y="34" width="4" height="4" fill="#FFFFFF"/>
+                                <rect x="49" y="40" width="4" height="4" fill="#FFFFFF"/>
+                                <rect x="55" y="40" width="4" height="4" fill="#FFFFFF"/>
+                                <path d="M 75 26 A 16 16 0 0 1 93 38" fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round"/>
+                                <path d="M 73 32 A 10 10 0 0 1 86 40" fill="none" stroke="#00E5FF" stroke-width="3" stroke-linecap="round"/>
+                                <circle cx="77" cy="40" r="2.2" fill="#00E5FF"/>
+                                <text x="60" y="61" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="800" font-size="18">Hogar</text>
+                                <line x1="30" y1="69" x2="51" y2="69" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+                                <text x="60" y="72" text-anchor="middle" fill="#FFB800" font-family="Inter, sans-serif" font-weight="800" font-size="11">y</text>
+                                <line x1="69" y1="69" x2="90" y2="69" stroke="#FFB800" stroke-width="2.5" stroke-linecap="round"/>
+                                <text x="60" y="85" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="700" font-size="13.5">Tecnología</text>
+                                <rect x="47" y="91" width="26" height="14" rx="2" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>
+                                <rect x="42" y="105" width="36" height="3" rx="1.5" fill="#FFFFFF"/>
+                            </svg>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Centro: Título "Hogar y Tecnología" mucho más grande y centrado con amplio margen (2-3 cm) respecto a logo y menú -->
+                <div class="flex-1 flex flex-col items-center justify-center text-center px-3 sm:px-10 xl:px-16">
+                    <a href="#inicio" onclick="irAlInicio(event)" class="group focus:outline-none">
+                        <span class="block font-bitter font-extrabold text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px] text-white tracking-tight leading-none drop-shadow-[0_4px_14px_rgba(0,0,0,0.95)] group-hover:text-cyan-200 transition">
+                            Hogar y Tecnología
+                        </span>
+                        <span class="hidden sm:inline-block mt-2 text-xs lg:text-sm text-cyan-300 font-semibold tracking-widest uppercase">
+                            Mercado Libre Argentina • Afiliados
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Derecha: Menú Principal de 6 opciones (Escritorio) -->
+                <nav aria-label="Menú Principal" class="hidden xl:flex items-center gap-1 bg-slate-900/80 backdrop-blur-md border border-white/15 px-2.5 py-2 rounded-full shadow-xl shrink-0">
+                    <a href="#inicio" onclick="irAlInicio(event)" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-medium text-white hover:bg-white/15 transition">
+                        Inicio
+                    </a>
+                    <button type="button" onclick="abrirModal('modal-contacto')" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-medium text-white hover:bg-white/15 transition flex items-center gap-1.5">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i> Contacto
+                    </button>
+                    <a href="#ofertas-semana" onclick="irAOfertasSemana(event)" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-semibold text-amber-300 hover:bg-amber-400/15 transition">
+                        Ofertas de la Semana
+                    </a>
+                    <button type="button" onclick="abrirModal('modal-buscador')" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-medium text-white bg-blue-600 hover:bg-blue-500 transition flex items-center gap-1.5 shadow-sm">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i> Buscador
+                    </button>
+                    <button type="button" onclick="abrirModalCategorias()" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-medium text-white hover:bg-white/15 transition">
+                        Categorías
+                    </button>
+                    <button type="button" onclick="abrirModal('modal-salir')" class="px-3 py-2 rounded-full text-xs 2xl:text-sm font-semibold text-rose-300 hover:bg-rose-500/20 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket text-xs"></i> Salir
+                    </button>
+                </nav>
+
+                <!-- Botones Rápidos Móvil / Tablet (Buscador + Menú Hamburguesa) -->
+                <div class="flex items-center gap-2 xl:hidden shrink-0">
+                    <button type="button" onclick="abrirModal('modal-buscador')" aria-label="Abrir buscador" class="p-3 rounded-full bg-blue-600 text-white shadow-lg hover:bg-blue-500 transition">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+                    <button type="button" id="btn-menu-movil" onclick="toggleMenuMovil()" aria-label="Abrir menú" class="p-3 rounded-full bg-slate-900/85 border border-white/20 text-white shadow-lg hover:bg-slate-800 transition">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Desplegable Menú Móvil / Tablet -->
+            <div id="menu-movil" class="hidden xl:hidden mt-3 bg-slate-900/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 shadow-2xl max-w-md ml-auto">
+                <div class="flex flex-col gap-1.5">
+                    <a href="#inicio" onclick="irAlInicio(event); cerrarMenuMovil()" class="px-4 py-3 rounded-xl text-white font-medium hover:bg-white/10 flex items-center gap-3">
+                        <i class="fa-solid fa-house text-cyan-400 w-5"></i> Inicio
+                    </a>
+                    <button type="button" onclick="cerrarMenuMovil(); abrirModal('modal-contacto')" class="px-4 py-3 rounded-xl text-white font-medium hover:bg-white/10 flex items-center gap-3 text-left">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 w-5"></i> Contacto
+                    </button>
+                    <a href="#ofertas-semana" onclick="irAOfertasSemana(event); cerrarMenuMovil()" class="px-4 py-3 rounded-xl text-amber-300 font-semibold hover:bg-white/10 flex items-center gap-3">
+                        <i class="fa-solid fa-fire text-amber-400 w-5"></i> Ofertas de la Semana
+                    </a>
+                    <button type="button" onclick="cerrarMenuMovil(); abrirModal('modal-buscador')" class="px-4 py-3 rounded-xl text-white font-medium hover:bg-white/10 flex items-center gap-3 text-left">
+                        <i class="fa-solid fa-magnifying-glass text-blue-400 w-5"></i> Buscador
+                    </button>
+                    <button type="button" onclick="cerrarMenuMovil(); abrirModalCategorias()" class="px-4 py-3 rounded-xl text-white font-medium hover:bg-white/10 flex items-center gap-3 text-left">
+                        <i class="fa-solid fa-layer-group text-cyan-400 w-5"></i> Categorías
+                    </button>
+                    <button type="button" onclick="cerrarMenuMovil(); abrirModal('modal-salir')" class="px-4 py-3 rounded-xl text-rose-300 font-semibold hover:bg-rose-500/15 flex items-center gap-3 text-left">
+                        <i class="fa-solid fa-right-from-bracket text-rose-400 w-5"></i> Salir
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTENIDO CENTRAL / INFERIOR DEL HERO CON SUBTÍTULOS ROTATIVOS Y BOTÓN ÚNICO CENTRADO -->
+        <div class="relative z-20 h-[calc(90vh-115px)] min-h-[480px] max-w-5xl mx-auto px-4 sm:px-8 flex flex-col justify-end pb-10 sm:pb-14 text-center items-center">
+            <div class="max-w-3xl mx-auto flex flex-col items-center">
+                <!-- Píldora de escena actual -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-600/85 backdrop-blur-md border border-cyan-300/30 text-white text-xs sm:text-sm font-semibold mb-4 shadow-lg">
+                    <span class="w-2 h-2 rounded-full bg-cyan-300 animate-pulse"></span>
+                    <span id="hero-etiqueta">Cine en Casa & Entretenimiento 3D</span>
+                </div>
+
+                <!-- Subtítulo Principal Rotativo -->
+                <h1 id="hero-subtitulo-1" class="font-bitter font-bold text-2xl sm:text-4xl lg:text-5xl text-white leading-tight drop-shadow-[0_3px_12px_rgba(0,0,0,0.85)] transition-opacity duration-700">
+                    Lo mejor en artículos del Hogar y Tecnología pensados para vos...!
+                </h1>
+
+                <!-- Subtítulo Secundario más pequeño Rotativo -->
+                <p id="hero-subtitulo-2" class="mt-3 sm:mt-4 text-sm sm:text-lg lg:text-xl text-slate-200 font-normal leading-relaxed drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] transition-opacity duration-700">
+                    Productos utiles, probados y con envio rapido en Mercado libre Argentina
+                </p>
+
+                <!-- Botón Único Centrado: "Buscar un producto" -->
+                <div class="mt-7 flex flex-col items-center gap-5">
+                    <button type="button" onclick="abrirModal('modal-buscador')" class="px-8 py-4 rounded-2xl bg-blue-600 hover:bg-blue-500 backdrop-blur-md border border-cyan-300/40 text-white font-bold text-base sm:text-lg shadow-2xl shadow-blue-950/70 transition transform hover:-translate-y-0.5 flex items-center gap-3">
+                        <i class="fa-solid fa-magnifying-glass text-cyan-300"></i>
+                        <span>Buscar un producto</span>
+                    </button>
+
+                    <!-- Puntitos de control manual de las 6 escenas -->
+                    <div id="hero-dots" class="flex items-center gap-2 bg-slate-950/60 backdrop-blur-md px-3.5 py-2 rounded-full border border-white/10">
+                        <!-- Generados por JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. FRASE DE BIENVENIDA AGRANDADA + VIDEO DE PRESENTACIÓN (YOUTUBE/MP4)-->
+    <!-- ===================================================================== -->
+    <section class="py-12 sm:py-16 px-4 sm:px-8 bg-white border-b border-slate-200/80">
+        <div class="max-w-5xl mx-auto text-center">
+            <p class="font-bitter font-extrabold text-2xl sm:text-3xl lg:text-4xl text-slate-900 leading-snug">
+                “Hogar y Tecnologia es el sitio donde podes encontrar todos los articulos que necesites para tu hogar , trabajo, oficina , deportes, o lo que prefieras .”
+            </p>
+            <div class="w-28 h-1.5 bg-gradient-to-r from-blue-600 to-cyan-400 rounded-full mx-auto mt-6"></div>
+
+            <!-- Contenedor del Video de Presentación (30 segundos - YouTube o MP4) -->
+            <div class="mt-10 max-w-3xl mx-auto">
+                <div class="bg-slate-900 rounded-3xl p-2 sm:p-3 shadow-2xl border border-slate-800">
+                    <div id="video-container" class="relative aspect-video w-full rounded-2xl overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 flex flex-col items-center justify-center text-white p-6">
+                        <div class="w-20 h-20 rounded-full bg-red-600/25 border-2 border-red-500 flex items-center justify-center mb-4 shadow-lg shadow-red-500/20">
+                            <i class="fa-brands fa-youtube text-3xl text-red-500"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 text-xs font-semibold uppercase tracking-wider mb-2">
+                            Video Presentación • 30 Segundos
+                        </span>
+                        <h2 class="font-bitter font-bold text-lg sm:text-2xl text-white">
+                            ¡Bienvenido a Hogar y Tecnología!
+                        </h2>
+                        <p class="mt-2 text-xs sm:text-sm text-slate-300 max-w-md">
+                            Subí tu video de 30 segundos a tu canal de YouTube (como Público u Oculto) y pegá el enlace en <code class="text-cyan-300">videoPresentacionUrl</code> para que se reproduzca aquí mismo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. BOTÓN LARGO "OFERTAS DE LA SEMANA" Y CATÁLOGO FILTRABLE            -->
+    <!-- ===================================================================== -->
+    <section id="ofertas-semana" class="py-12 sm:py-16 px-4 sm:px-8 bg-slate-50">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Botón Largo Destacado "Ofertas de la semana" -->
+            <div class="max-w-4xl mx-auto mb-10">
+                <button type="button" onclick="toggleCatalogoOfertas()" class="w-full py-5 px-6 sm:px-10 rounded-2xl bg-gradient-to-r from-blue-700 via-blue-600 to-cyan-600 hover:from-blue-800 hover:to-cyan-700 text-white shadow-xl shadow-blue-600/20 border border-blue-400/30 transition transform hover:-translate-y-0.5 flex items-center justify-between gap-4 group">
+                    <div class="flex items-center gap-3 sm:gap-4 text-left">
+                        <span class="w-12 h-12 rounded-xl bg-amber-400 text-slate-950 flex items-center justify-center text-xl shadow-md shrink-0">
+                            <i class="fa-solid fa-tags"></i>
+                        </span>
+                        <div>
+                            <span class="block font-bitter font-extrabold text-xl sm:text-2xl lg:text-3xl tracking-tight">
+                                Ofertas de la semana
+                            </span>
+                            <span class="text-xs sm:text-sm text-blue-100">
+                                Tocá aquí para ver o filtrar las novedades y ofertas seleccionadas en Mercado Libre
+                            </span>
+                        </div>
+                    </div>
+                    <span id="icono-toggle-ofertas" class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-white transition-transform duration-300 group-hover:scale-110 shrink-0">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </span>
+                </button>
+            </div>
+
+            <!-- Panel Desplegable con las Ofertas de la Semana y Filtro por Categorías -->
+            <div id="panel-ofertas-semana" class="bg-white rounded-3xl p-5 sm:p-8 shadow-lg border border-slate-200/80">
+                <div id="categorias" class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Catálogo Actualizado</span>
+                        <h3 class="font-bitter font-bold text-xl sm:text-2xl text-slate-900">
+                            Ofertas y Categorías Disponibles
+                        </h3>
+                    </div>
+                    <!-- Botones de Categorías -->
+                    <div id="filtros-categorias" class="flex flex-wrap gap-2">
+                        <!-- Se generan por JS -->
+                    </div>
+                </div>
+
+                <!-- Grilla de productos filtrados -->
+                <div id="grilla-ofertas" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                    <!-- Se llena por JS -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. SECCIÓN "LO MAS BUSCADO DEL MES" (3 ARRIBA Y 3 ABAJO = 6 ITEMS)    -->
+    <!-- ===================================================================== -->
+    <section id="mas-buscado" class="py-14 sm:py-20 px-4 sm:px-8 bg-white border-t border-slate-200/80">
+        <div class="max-w-7xl mx-auto">
+            <!-- Cartel / Título de Sección -->
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="fa-solid fa-fire text-amber-500"></i> Tendencias en Argentina
+                </span>
+                <h2 class="font-bitter font-extrabold text-2xl sm:text-4xl text-slate-900">
+                    Lo mas buscado del mes
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600">
+                    Seleccionamos los 6 artículos estrella con mejores opiniones y envío rápido en Mercado Libre.
+                </p>
+            </div>
+
+            <!-- Grilla exacta: 3 arriba y 3 abajo en pantallas medianas/grandes -->
+            <div id="grilla-mas-buscados" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Se inyectan los 6 productos destacados por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. AVISO DE TRANSPARENCIA                                             -->
+    <!-- ===================================================================== -->
+    <section class="py-10 px-4 sm:px-8 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-4xl mx-auto bg-blue-50/90 border border-blue-200 rounded-2xl p-6 sm:p-8 text-center shadow-sm">
+            <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-100 text-blue-700 mb-3">
+                <i class="fa-solid fa-circle-info"></i>
+            </div>
+            <h2 class="font-bitter font-bold text-xl sm:text-2xl text-slate-900">
+                Aviso de Transparencia
+            </h2>
+            <p class="text-xs sm:text-sm font-semibold text-blue-700 mt-1">
+                (Importante para afiliados)
+            </p>
+            <p class="mt-3 text-sm sm:text-base text-slate-700 leading-relaxed max-w-2xl mx-auto">
+                Este sitio participa del Programa de Afiliados de Mercado libre Argentina. Al comprar a traves de nuestros enlaces , podemos recibir una comision sin costo adicional para vos .Los precios y disponibilidad corresponden a Mercado libre Argentina
+            </p>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. TU CONFIANZA Y CONFORMIDAD SON NUESTRO PRINCIPAL OBJETIVO.         -->
+    <!-- ===================================================================== -->
+    <section class="py-14 sm:py-20 px-4 sm:px-8 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="font-bitter font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+                    Tu confianza y conformidad son nuestro principal objetivo.
+                </h2>
+            </div>
+
+            <!-- 3 Bullet Points Destacados -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Punto 1 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 hover:bg-white/15 transition">
+                    <div class="w-12 h-12 rounded-xl bg-cyan-400/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="font-bitter font-bold text-lg sm:text-xl text-cyan-300 mb-2">
+                        SELECCION CUIDADA
+                    </h3>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        Filtramos los productos mejor calificados para ahorrarte tiempo
+                    </p>
+                </div>
+
+                <!-- Punto 2 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 hover:bg-white/15 transition">
+                    <div class="w-12 h-12 rounded-xl bg-amber-400/20 border border-amber-400/40 text-amber-300 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="font-bitter font-bold text-lg sm:text-xl text-amber-300 mb-2">
+                        COMPRA 100% PROTEGIDA
+                    </h3>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        Pagas y recibis directamente a traves de Mercado Libre Argentina
+                    </p>
+                </div>
+
+                <!-- Punto 3 -->
+                <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-8 hover:bg-white/15 transition">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-400/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                    </div>
+                    <h3 class="font-bitter font-bold text-lg sm:text-xl text-emerald-300 mb-2">
+                        ACTUALIZACION SEMANAL
+                    </h3>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                        Nuevos gadgets, soluciones para el hogar y ofertas reales
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. SECCIÓN DESPLEGABLE FINAL: "PORQUE ELEGIRNOS...?" (VERDE CLARITO)  -->
+    <!-- ===================================================================== -->
+    <section id="porque-elegirnos" class="py-14 sm:py-20 px-4 sm:px-8 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Información y Respaldo</span>
+                <h2 class="font-bitter font-extrabold text-2xl sm:text-4xl text-slate-900 mt-1">
+                    Porque elegirnos...?
+                </h2>
+                <p class="mt-2 text-sm text-slate-500">
+                    Tocá cada título para desplegar toda la información sobre tu compra y garantías
+                </p>
+            </div>
+
+            <!-- Contenedor de los 7 Acordeones Interactivos en Verde Clarito -->
+            <div id="acordeon-porque-elegirnos" class="space-y-3.5">
+                <!-- Se genera automáticamente por JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- PIE DE PÁGINA (FOOTER)                                                -->
+    <!-- ===================================================================== -->
+    <footer class="bg-slate-950 text-slate-400 py-8 px-4 sm:px-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <div class="flex items-center gap-2 text-white font-bitter font-bold">
+                <span>Hogar y Tecnología</span>
+                <span class="text-slate-600">•</span>
+                <span class="font-sans font-normal text-slate-400">Argentina</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5">
+                <a href="#inicio" onclick="irAlInicio(event)" class="hover:text-white transition">Inicio</a>
+                <button type="button" onclick="abrirModal('modal-contacto')" class="hover:text-white transition">Contacto</button>
+                <a href="#ofertas-semana" class="hover:text-white transition">Ofertas</a>
+                <button type="button" onclick="abrirModalCategorias()" class="hover:text-white transition">Categorías</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: CONTACTO                                                     -->
+    <!-- ===================================================================== -->
+    <div id="modal-contacto" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fadeIn">
+            <button type="button" onclick="cerrarModal('modal-contacto')" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-headset"></i>
+            </div>
+
+            <h3 class="font-bitter font-bold text-xl sm:text-2xl text-slate-900 leading-snug">
+                Si tenes alguna duda o consulta en particular no dejes de enviarnos un mje al... 👇
+            </h3>
+
+            <!-- Bullet points interactivos exactos -->
+            <ul class="mt-6 space-y-3.5">
+                <li>
+                    <a id="link-contacto-wa" href="https://wa.me/5493815263878" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition group">
+                        <span class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </span>
+                        <div>
+                            <span class="block font-bold text-slate-900 group-hover:text-emerald-800">• 381-5263878 (Whatsapp)</span>
+                            <span class="text-xs text-emerald-700">Tocá para iniciar chat directo</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a id="link-contacto-ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-pink-50 hover:bg-pink-100 border border-pink-200 transition group">
+                        <span class="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-brands fa-instagram"></i>
+                        </span>
+                        <div>
+                            <span class="block font-bold text-slate-900 group-hover:text-pink-800">• Hogar y Tecnologia (Instagram)</span>
+                            <span class="text-xs text-pink-700">Seguinos para ver novedades</span>
+                        </div>
+                    </a>
+                </li>
+                <li>
+                    <a id="link-contacto-tt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-slate-100 hover:bg-slate-200 border border-slate-300 transition group">
+                        <span class="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-brands fa-tiktok"></i>
+                        </span>
+                        <div>
+                            <span class="block font-bold text-slate-900">• Hogar y Tecnologia (Tik Tok)</span>
+                            <span class="text-xs text-slate-600">Videos y reseñas rápidas</span>
+                        </div>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE CONFIRMACIÓN PARA SALIR DE LA PÁGINA (SÍ / NO)               -->
+    <!-- ===================================================================== -->
+    <div id="modal-salir" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 text-center relative">
+            <div class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-4">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </div>
+
+            <h3 class="font-bitter font-bold text-xl sm:text-2xl text-slate-900">
+                ¿Deseás salir de Hogar y Tecnología?
+            </h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                Confirmá si querés abandonar definitivamente la página o continuar explorando nuestras ofertas.
+            </p>
+
+            <div class="mt-6 grid grid-cols-2 gap-3">
+                <button type="button" onclick="confirmarSalidaDefinitiva()" class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow transition">
+                    Sí, salir
+                </button>
+                <button type="button" onclick="cerrarModal('modal-salir')" class="py-3 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition">
+                    No, continuar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: BUSCADOR INTELIGENTE CON SUGERENCIAS DE RESPALDO             -->
+    <!-- ===================================================================== -->
+    <div id="modal-buscador" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            
+            <!-- Cabecera del Buscador -->
+            <div class="p-5 sm:p-6 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </span>
+                    <h3 class="font-bitter font-bold text-lg sm:text-xl text-slate-900">
+                        Buscador de Productos
+                    </h3>
+                </div>
+                <button type="button" onclick="cerrarModal('modal-buscador')" aria-label="Cerrar buscador" class="w-10 h-10 rounded-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Campo de búsqueda -->
+            <div class="p-5 sm:p-6 border-b border-slate-100">
+                <div class="relative flex items-center">
+                    <input type="text" id="input-buscador" oninput="ejecutarBusqueda()" placeholder="Escribí qué estás buscando (ej: licuadora, tv, taladro, cafetera...)" class="w-full rounded-2xl border-2 border-blue-200 focus:border-blue-600 pl-4 pr-12 py-3.5 text-sm sm:text-base text-slate-800 focus:outline-none">
+                    <button type="button" onclick="limpiarBusqueda()" aria-label="Limpiar búsqueda" class="absolute right-3 p-2 text-slate-400 hover:text-slate-700">
+                        <i class="fa-solid fa-circle-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Resultados del Buscador -->
+            <div id="resultados-buscador" class="p-5 sm:p-6 overflow-y-auto space-y-4">
+                <!-- Se actualiza dinámicamente -->
+            </div>
+
+            <!-- Cartel Inteligente (solo aparece dentro del Buscador si este mismo usuario fue a ML y regresó) -->
+            <div id="banner-retorno-ml-buscador" class="hidden mx-5 mb-3 p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-950 flex items-center justify-between gap-3 text-xs sm:text-sm">
+                <span class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-amber-600"></i>
+                    <span>¿Volviste de Mercado Libre y el producto estaba agotado?</span>
+                </span>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button type="button" onclick="cerrarModal('modal-buscador'); abrirModal('modal-agotados')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition">
+                        Avisar aquí
+                    </button>
+                    <button type="button" onclick="document.getElementById('banner-retorno-ml-buscador').classList.add('hidden')" aria-label="Cerrar aviso" class="text-amber-700 hover:text-amber-950 p-1">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pie discreto dentro del Buscador para avisar productos agotados -->
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                <span class="text-slate-500">¿Entraste a Mercado Libre y un producto figuraba agotado o dado de baja?</span>
+                <button type="button" onclick="cerrarModal('modal-buscador'); abrirModal('modal-agotados')" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold transition shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-exclamation text-rose-500"></i> Avisar producto agotado
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: CATEGORÍAS POR RUBRO                                         -->
+    <!-- ===================================================================== -->
+    <div id="modal-categorias" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-slate-200 flex items-center justify-between gap-3 bg-slate-50">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </span>
+                    <h3 class="font-bitter font-bold text-lg sm:text-xl text-slate-900">
+                        Explorar por Categorías
+                    </h3>
+                </div>
+                <button type="button" onclick="cerrarModal('modal-categorias')" aria-label="Cerrar categorías" class="w-10 h-10 rounded-full bg-white border border-slate-200 hover:bg-slate-100 text-slate-600 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
+                <div id="lista-rubros-modal" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                    <!-- Se genera por JS -->
+                </div>
+                <div id="contenido-categoria-modal">
+                    <!-- Se genera por JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: PRODUCTOS AGOTADOS (DESDE MENÚ PRINCIPAL)                   -->
+    <!-- ===================================================================== -->
+    <div id="modal-agotados" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button type="button" onclick="cerrarModal('modal-agotados')" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl mb-4">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+
+            <h3 class="font-bitter font-bold text-xl sm:text-2xl text-slate-900">
+                Aviso de Productos Agotados
+            </h3>
+
+            <p class="mt-2.5 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Si fuiste a Mercado Libre y no encontraste el producto por estar eliminado o agotado, podés ingresarlo en este espacio así lo eliminamos de nuestro catálogo lo antes posible.
+            </p>
+
+            <form onsubmit="enviarReporteAgotado(event)" class="mt-5">
+                <label for="input-producto-agotado" class="block text-sm font-semibold text-slate-800 mb-2">
+                    Nombre y marca del producto agotado:
+                </label>
+                <input type="text" id="input-producto-agotado" placeholder="Ej: Licuadora Philips 8 velocidades / TV Sanyo 50..." class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+
+                <div class="mt-5 flex flex-col sm:flex-row gap-3">
+                    <button type="submit" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                        Enviar aviso
+                    </button>
+                    <button type="button" onclick="enviarReportePorWhatsapp()" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp"></i> Avisar por WhatsApp
+                    </button>
+                </div>
+            </form>
+
+            <!-- Cartel de agradecimiento -->
+            <div id="mensaje-confirmacion-reporte" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
+                <div class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-circle-check text-emerald-600 text-lg mt-0.5"></i>
+                    <div>
+                        <p class="font-bold">Gracias por tu colaboracion...!</p>
+                        <p class="text-xs sm:text-sm text-emerald-800 mt-0.5">
+                            El producto fue registrado correctamente y lo eliminaremos de nuestro catálogo lo antes posible.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 5: ACCESO CON CONTRASEÑA AL PANEL OCULTO                        -->
+    <!-- ===================================================================== -->
+    <div id="modal-login-admin" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-md">
+        <div class="bg-slate-900 text-white rounded-3xl max-w-sm w-full p-6 sm:p-8 shadow-2xl border border-slate-700 relative">
+            <button type="button" onclick="cerrarModal('modal-login-admin')" aria-label="Cerrar" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-400 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-blue-600/20 border border-blue-500/40 text-cyan-400 flex items-center justify-center text-xl mb-4">
+                <i class="fa-solid fa-lock"></i>
+            </div>
+
+            <h3 class="font-bitter font-bold text-xl text-white">
+                Acceso Administrador
+            </h3>
+            <p class="text-xs text-slate-400 mt-1">
+                Ingresá tu contraseña para gestionar productos y ver búsquedas de clientes.
+            </p>
+
+            <form onsubmit="verificarPasswordAdmin(event)" class="mt-5 space-y-4">
+                <div>
+                    <input type="password" id="input-password-admin" placeholder="Contraseña..." class="w-full rounded-xl bg-slate-800 border border-slate-600 px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400">
+                    <p id="error-password-admin" class="hidden text-xs text-rose-400 mt-1.5">
+                        Contraseña incorrecta. Intentá nuevamente.
+                    </p>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm transition">
+                    Ingresar al Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 6: PANEL OCULTO DE ADMINISTRACIÓN (ABM + IMPORTADOR 1 PASO)     -->
+    <!-- ===================================================================== -->
+    <div id="modal-panel-admin" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-950/90 backdrop-blur-md">
+        <div class="bg-white rounded-3xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-300 overflow-hidden">
+            
+            <!-- Cabecera del Panel Admin -->
+            <div class="p-4 sm:p-6 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <span class="w-10 h-10 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center">
+                        <i class="fa-solid fa-sliders"></i>
+                    </span>
+                    <div>
+                        <h3 class="font-bitter font-bold text-lg sm:text-xl">
+                            Panel de Control • Hogar y Tecnología
+                        </h3>
+                        <p id="estado-nube-admin" class="text-xs text-cyan-300">Publicación automática lista para conectar con tu GitHub</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="publicarEnGitHubAhora()" id="btn-publicar-github" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center gap-1.5 shadow">
+                        <i class="fa-solid fa-cloud-arrow-up"></i> Publicar en la Web Ahora
+                    </button>
+                    <button type="button" onclick="cerrarModal('modal-panel-admin')" aria-label="Cerrar panel" class="w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Aviso de estado de sincronización en la nube -->
+            <div id="aviso-exportacion-admin" class="hidden bg-emerald-50 border-b border-emerald-200 px-5 py-2.5 text-xs text-emerald-900 flex items-center justify-between">
+                <span id="texto-aviso-nube"><i class="fa-solid fa-check-circle text-emerald-600 mr-1.5"></i> ¡Cambios publicados en la web! Todos los visitantes ya ven tu catálogo actualizado.</span>
+                <button type="button" onclick="this.parentElement.classList.add('hidden')" class="text-emerald-700 font-bold ml-3">OK</button>
+            </div>
+
+            <!-- Pestañas del Panel Admin -->
+            <div class="flex border-b border-slate-200 bg-slate-50 px-4 pt-3 gap-2 overflow-x-auto">
+                <button type="button" id="tab-admin-alta" onclick="cambiarTabAdmin('alta')" class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-blue-600 border-t border-x border-slate-200">
+                    <i class="fa-solid fa-bolt mr-1"></i> Carga Rápida (1 Paso) / Editar
+                </button>
+                <button type="button" id="tab-admin-lista" onclick="cambiarTabAdmin('lista')" class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-boxes-stacked mr-1"></i> Productos Cargados (<span id="contador-admin-prods">0</span>)
+                </button>
+                <button type="button" id="tab-admin-registros" onclick="cambiarTabAdmin('registros')" class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900">
+                    <i class="fa-solid fa-clipboard-list mr-1"></i> Búsquedas y Agotados (<span id="contador-admin-logs">0</span>)
+                </button>
+                <button type="button" id="tab-admin-nube" onclick="cambiarTabAdmin('nube')" class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900">
+                    <i class="fa-brands fa-github mr-1"></i> Conexión GitHub (1 sola vez)
+                </button>
+            </div>
+
+            <!-- Contenido de Pestañas Admin -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 bg-white">
+                
+                <!-- PESTAÑA 1: CARGA RÁPIDA EN 1 PASO / EDICIÓN -->
+                <div id="vista-admin-alta" class="space-y-5">
+                    <form id="form-producto-admin" onsubmit="guardarProductoAdmin(event)" class="space-y-4">
+                        <input type="hidden" id="admin-prod-id">
+
+                        <!-- PASO 1: PEGAR ENLACE DE AFILIADO (TRAE FOTO Y TÍTULO AUTOMÁTICO COMO WHATSAPP) -->
+                        <div class="p-4 sm:p-5 rounded-2xl bg-blue-50/90 border-2 border-blue-200">
+                            <label for="admin-prod-link" class="block text-xs sm:text-sm font-bold text-blue-950 mb-1.5">
+                                <i class="fa-solid fa-link text-blue-600 mr-1"></i> 1. Pegá el enlace de afiliado de Mercado Libre *
+                            </label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="url" id="admin-prod-link" required oninput="autocompletarDesdeEnlaceML()" onpaste="setTimeout(autocompletarDesdeEnlaceML, 50)" placeholder="https://mercadolibre.com/sec/..." class="flex-1 rounded-xl border border-blue-300 bg-white px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600">
+                                <button type="button" onclick="autocompletarDesdeEnlaceML(true)" class="px-4 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shrink-0 transition flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Obtener vista previa
+                                </button>
+                            </div>
+                            <p id="estado-autocompletado-ml" class="text-xs text-blue-800 mt-2">
+                                Al pegar el enlace, el sistema busca automáticamente la imagen y el título del producto igual que en un estado de WhatsApp.
+                            </p>
+
+                            <!-- Vista Previa en Vivo estilo WhatsApp -->
+                            <div id="preview-tarjeta-ml" class="mt-4 bg-white rounded-2xl border border-slate-200 p-3.5 flex flex-col sm:flex-row items-center gap-4 shadow-sm">
+                                <div class="w-full sm:w-20 h-20 rounded-xl bg-white overflow-hidden shrink-0 flex items-center justify-center border border-slate-200 p-1">
+                                    <img id="admin-preview-img" src="https://placehold.co/300x300/e2e8f0/475569?text=Vista+Previa" alt="Vista previa" class="w-full h-full object-contain">
+                                </div>
+                                <div class="flex-1 w-full space-y-2">
+                                    <div>
+                                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Título / Descripción detectada (editable si querés ajustar algo) *</label>
+                                        <textarea id="admin-prod-titulo" rows="2" required placeholder="Se completa solo al pegar el enlace..." class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 leading-snug"></textarea>
+                                    </div>
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <input type="text" id="admin-prod-img" oninput="actualizarImgPreviewManual()" placeholder="URL de imagen detectada automáticamente..." class="flex-1 min-w-[180px] rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-xs text-slate-600">
+                                        <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+                                            <i class="fa-solid fa-camera mr-1"></i> Cambiar foto
+                                            <input type="file" id="admin-prod-file" accept="image/*" onchange="cargarImagenLocalAdmin(event)" class="hidden">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PASO 2 Y 3: RUBRO + UBICACIÓN EN LA PÁGINA -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">2. Elegí el Rubro / Categoría *</label>
+                                <select id="admin-prod-categoria" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm bg-white font-medium">
+                                    <option value="Cocina y Electrohogar">Cocina y Electrohogar</option>
+                                    <option value="Electrónica y TV">Electrónica y TV</option>
+                                    <option value="Audio y Auriculares">Audio y Auriculares</option>
+                                    <option value="Computación y Oficina">Computación y Oficina</option>
+                                    <option value="Herramientas y Jardín">Herramientas y Jardín</option>
+                                    <option value="Climatización y Energía">Climatización y Energía</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">3. Dónde mostrarlo en tu página</label>
+                                <div class="flex flex-wrap items-center gap-4 h-[46px] px-3.5 rounded-xl border border-slate-200 bg-slate-50">
+                                    <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer">
+                                        <input type="checkbox" id="admin-prod-oferta" checked class="rounded text-blue-600 w-4 h-4">
+                                        Ofertas de la Semana
+                                    </label>
+                                    <label class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-800 cursor-pointer">
+                                        <input type="checkbox" id="admin-prod-buscado" class="rounded text-blue-600 w-4 h-4">
+                                        Lo Más Buscado (Top 6)
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-3 pt-2">
+                            <button type="submit" class="px-7 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                                <i class="fa-solid fa-check"></i> Guardar Producto
+                            </button>
+                            <button type="button" onclick="limpiarFormularioAdmin()" class="px-4 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+                                Limpiar / Nuevo
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- PESTAÑA 2: LISTA DE PRODUCTOS CARGADOS (MODIFICAR / ELIMINAR) -->
+                <div id="vista-admin-lista" class="hidden space-y-3">
+                    <div id="lista-productos-admin" class="space-y-2.5">
+                        <!-- Se llena por JS -->
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 3: BÚSQUEDAS SIN RESULTADOS Y REPORTES DE AGOTADOS -->
+                <div id="vista-admin-registros" class="hidden space-y-6">
+                    <!-- Bloque A: Búsquedas no encontradas -->
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bitter font-bold text-base sm:text-lg text-slate-900">
+                                <i class="fa-solid fa-magnifying-glass text-blue-600 mr-1.5"></i> Productos buscados por clientes que no estaban cargados
+                            </h4>
+                            <button type="button" onclick="borrarTodoRegistroBusquedas()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                                Vaciar historial
+                            </button>
+                        </div>
+                        <div id="lista-busquedas-fallidas" class="space-y-2">
+                            <!-- Generado por JS -->
+                        </div>
+                    </div>
+
+                    <!-- Bloque B: Reportes de productos agotados -->
+                    <div class="pt-4 border-t border-slate-200">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bitter font-bold text-base sm:text-lg text-slate-900">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-500 mr-1.5"></i> Reportes de Productos Agotados enviados por clientes
+                            </h4>
+                            <button type="button" onclick="borrarTodoRegistroAgotados()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition">
+                                Vaciar reportes
+                            </button>
+                        </div>
+                        <div id="lista-reportes-agotados-admin" class="space-y-2">
+                            <!-- Generado por JS -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PESTAÑA 4: CONEXIÓN AUTOMÁTICA CON GITHUB (SE CONFIGURA UNA SOLA VEZ) -->
+                <div id="vista-admin-nube" class="hidden space-y-5">
+                    <div class="p-4 rounded-2xl bg-blue-50 border border-blue-200 text-xs sm:text-sm text-blue-950 space-y-2">
+                        <p class="font-bold text-blue-900"><i class="fa-solid fa-circle-info text-blue-600 mr-1"></i> ¿Para qué sirve esta conexión?</p>
+                        <p>Al conectar tu repositorio de GitHub <strong>una sola vez</strong> en tu compu o celular, cada producto que cargues, edites o elimines se publicará automáticamente en un archivo <code>productos.json</code> dentro de tu repositorio, y <strong>todos los visitantes del mundo lo verán al instante</strong> sin volver a descargar ni tocar <code>index.html</code>.</p>
+                    </div>
+
+                    <form onsubmit="guardarConfigGitHub(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tu Usuario de GitHub *</label>
+                            <input type="text" id="gh-cfg-usuario" required placeholder="Ej: carlos-tucuman" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nombre del Repositorio *</label>
+                            <input type="text" id="gh-cfg-repo" required value="hogar-y-tecnologia" placeholder="hogar-y-tecnologia" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Personal Access Token (Clave de permiso de GitHub) *</label>
+                            <input type="password" id="gh-cfg-token" required placeholder="github_pat_... o ghp_..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm">
+                            <p class="text-[11px] text-slate-500 mt-1">Se guarda únicamente en este dispositivo para publicar tus cambios en 1 clic.</p>
+                        </div>
+                        <div class="sm:col-span-2 flex flex-wrap items-center gap-3">
+                            <button type="submit" class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm transition">
+                                Guardar y Probar Conexión
+                            </button>
+                            <button type="button" onclick="exportarCodigoCatalogo()" class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm transition">
+                                Copiar respaldo manual
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- LÓGICA JAVASCRIPT DE TODA LA LANDING PAGE                             -->
+    <!-- ===================================================================== -->
+    <script>
+        let indiceEscena = 0;
+        let intervaloHero = null;
+        let categoriaActiva = "Todas";
+        let categoriaModalActiva = CATEGORIAS_RUBROS[0].nombre;
+        let catalogoProductos = [];
+        let clicsLogoContador = 0;
+        let timerClicsLogo = null;
+        let ultimoTerminoRegistrado = "";
+
+        // Inicialización general al cargar la página
+        document.addEventListener("DOMContentLoaded", async () => {
+            await cargarCatalogoDesdeNubeOStorage();
+            aplicarConfiguracionPersonalizada();
+            iniciarHeroRotativo();
+            renderizarFiltrosCategorias();
+            renderizarOfertasSemana();
+            renderizarMasBuscados();
+            renderizarAcordeon();
+            ejecutarBusqueda();
+            configurarAtajosAdmin();
+            configurarDeteccionRetornoML();
+            actualizarIndicadorNubeAdmin();
+        });
+
+        // Detecta automáticamente tu usuario y repositorio si la web está abierta desde GitHub Pages
+        function obtenerDatosRepoActual() {
+            const cfgLocal = JSON.parse(localStorage.getItem("gh_sync_cfg_hyt") || "{}");
+            let usuario = cfgLocal.usuario || CONFIG_SITIO.githubUsuario;
+            let repo = cfgLocal.repo || CONFIG_SITIO.githubRepo;
+
+            if (!usuario && window.location.hostname.endsWith("github.io")) {
+                usuario = window.location.hostname.split(".")[0];
+                const partesRuta = window.location.pathname.split("/").filter(Boolean);
+                if (partesRuta.length > 0) repo = partesRuta[0];
+            }
+            return {
+                usuario,
+                repo,
+                rama: CONFIG_SITIO.githubRama || "main",
+                token: cfgLocal.token || ""
+            };
+        }
+
+        // Carga pública del catálogo desde GitHub (productos.json) para todos los visitantes
+        async function cargarCatalogoDesdeNubeOStorage() {
+            const { usuario, repo, rama } = obtenerDatosRepoActual();
+            const fuentes = [`./${CONFIG_SITIO.archivoProductosJson}?t=${Date.now()}`];
+            if (usuario && repo) {
+                fuentes.push(`https://raw.githubusercontent.com/${usuario}/${repo}/${rama}/${CONFIG_SITIO.archivoProductosJson}?t=${Date.now()}`);
+            }
+
+            for (const urlFuente of fuentes) {
+                try {
+                    const resp = await fetch(urlFuente, { cache: "no-store" });
+                    if (resp.ok) {
+                        const datosNube = await resp.json();
+                        if (Array.isArray(datosNube) && datosNube.length > 0) {
+                            catalogoProductos = datosNube;
+                            localStorage.setItem("catalogo_hyt_v1", JSON.stringify(catalogoProductos));
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    // Continúa con la siguiente fuente
+                }
+            }
+
+            const guardado = localStorage.getItem("catalogo_hyt_v1");
+            if (guardado) {
+                try {
+                    catalogoProductos = JSON.parse(guardado);
+                } catch (e) {
+                    catalogoProductos = [...CATALOGO_PRODUCTOS_BASE];
+                }
+            } else {
+                catalogoProductos = [...CATALOGO_PRODUCTOS_BASE];
+            }
+        }
+
+        async function guardarCatalogoEnStorage(sincronizarNube = true) {
+            localStorage.setItem("catalogo_hyt_v1", JSON.stringify(catalogoProductos));
+            renderizarFiltrosCategorias();
+            renderizarOfertasSemana();
+            renderizarMasBuscados();
+
+            const { token } = obtenerDatosRepoActual();
+            if (sincronizarNube && token) {
+                await publicarEnGitHubAhora();
+            }
+        }
+
+        // Publica automáticamente el catálogo en productos.json dentro de tu repositorio GitHub (sin caché de SHA)
+        async function publicarEnGitHubAhora(reintento = 0) {
+            const { usuario, repo, rama, token } = obtenerDatosRepoActual();
+            if (!usuario || !repo || !token) {
+                cambiarTabAdmin("nube");
+                mostrarAvisoNube("Configurá tu Token de GitHub una sola vez aquí abajo para activar la publicación automática.", true);
+                return;
+            }
+
+            const btn = document.getElementById("btn-publicar-github");
+            if (btn) btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Publicando...`;
+
+            try {
+                const apiUrl = `https://api.github.com/repos/${usuario}/${repo}/contents/${CONFIG_SITIO.archivoProductosJson}`;
+                let shaActual = null;
+
+                const getResp = await fetch(`${apiUrl}?ref=${rama}&t=${Date.now()}`, {
+                    cache: "no-store",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Accept": "application/vnd.github+json"
+                    }
+                });
+                if (getResp.ok) {
+                    const infoArchivo = await getResp.json();
+                    shaActual = infoArchivo.sha;
+                }
+
+                const contenidoJson = JSON.stringify(catalogoProductos, null, 2);
+                const contenidoBase64 = btoa(unescape(encodeURIComponent(contenidoJson)));
+
+                const bodyPayload = {
+                    message: `Actualización catálogo Hogar y Tecnología (${new Date().toLocaleString("es-AR")})`,
+                    content: contenidoBase64,
+                    branch: rama
+                };
+                if (shaActual) bodyPayload.sha = shaActual;
+
+                const putResp = await fetch(apiUrl, {
+                    method: "PUT",
+                    cache: "no-store",
+                    headers: {
+                        "Authorization": `Bearer ${token}`,
+                        "Accept": "application/vnd.github+json",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(bodyPayload)
+                });
+
+                if (putResp.status === 409 && reintento < 2) {
+                    return await publicarEnGitHubAhora(reintento + 1);
+                }
+
+                if (!putResp.ok) {
+                    const errData = await putResp.json();
+                    throw new Error(errData.message || "No se pudo guardar en GitHub");
+                }
+
+                mostrarAvisoNube("¡Publicado en la web con éxito! En unos segundos todos los visitantes verán los cambios.", false);
+                actualizarIndicadorNubeAdmin();
+            } catch (err) {
+                mostrarAvisoNube(`Error al sincronizar con GitHub: ${err.message}. Revisá tu Token en la pestaña Conexión GitHub.`, true);
+            } finally {
+                if (btn) btn.innerHTML = `<i class="fa-solid fa-cloud-arrow-up"></i> Publicar en la Web Ahora`;
+            }
+        }
+
+        function guardarConfigGitHub(e) {
+            e.preventDefault();
+            const cfg = {
+                usuario: document.getElementById("gh-cfg-usuario").value.trim(),
+                repo: document.getElementById("gh-cfg-repo").value.trim(),
+                token: document.getElementById("gh-cfg-token").value.trim()
+            };
+            localStorage.setItem("gh_sync_cfg_hyt", JSON.stringify(cfg));
+            actualizarIndicadorNubeAdmin();
+            publicarEnGitHubAhora();
+        }
+
+        function actualizarIndicadorNubeAdmin() {
+            const { usuario, repo, token } = obtenerDatosRepoActual();
+            const el = document.getElementById("estado-nube-admin");
+            const inpUser = document.getElementById("gh-cfg-usuario");
+            const inpRepo = document.getElementById("gh-cfg-repo");
+            const inpToken = document.getElementById("gh-cfg-token");
+
+            if (inpUser && usuario) inpUser.value = usuario;
+            if (inpRepo && repo) inpRepo.value = repo;
+            if (inpToken && token) inpToken.value = token;
+
+            if (el) {
+                el.innerHTML = token
+                    ? `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Conectado a <strong>${usuario}/${repo}</strong> (Publicación automática activa)`
+                    : `<i class="fa-solid fa-plug-circle-exclamation text-amber-300 mr-1"></i> Conectá tu GitHub en la última pestaña para publicar cambios al instante`;
+            }
+        }
+
+        function mostrarAvisoNube(mensaje, esError) {
+            const banner = document.getElementById("aviso-exportacion-admin");
+            const texto = document.getElementById("texto-aviso-nube");
+            banner.className = esError
+                ? "bg-rose-50 border-b border-rose-200 px-5 py-2.5 text-xs text-rose-900 flex items-center justify-between"
+                : "bg-emerald-50 border-b border-emerald-200 px-5 py-2.5 text-xs text-emerald-900 flex items-center justify-between";
+            texto.innerHTML = `<i class="fa-solid ${esError ? "fa-triangle-exclamation text-rose-600" : "fa-check-circle text-emerald-600"} mr-1.5"></i> ${mensaje}`;
+            banner.classList.remove("hidden");
+        }
+
+        // 1. Aplica logo, video (YouTube o MP4) y links de contacto
+        function aplicarConfiguracionPersonalizada() {
+            if (CONFIG_SITIO.logoUrl) {
+                const logoWrapper = document.getElementById("logo-wrapper");
+                const img = new Image();
+                img.src = CONFIG_SITIO.logoUrl;
+                img.alt = "Logo Hogar y Tecnología";
+                img.className = "w-full h-full object-cover";
+                img.onload = () => {
+                    logoWrapper.innerHTML = "";
+                    logoWrapper.appendChild(img);
+                };
+            }
+
+            if (CONFIG_SITIO.videoPresentacionUrl) {
+                const videoContainer = document.getElementById("video-container");
+                const url = CONFIG_SITIO.videoPresentacionUrl.trim();
+                const youtubeEmbed = convertirUrlYouTubeAEmbed(url);
+
+                if (youtubeEmbed) {
+                    videoContainer.innerHTML = `
+                        <iframe class="w-full h-full rounded-2xl" src="${youtubeEmbed}" title="Presentación Hogar y Tecnología" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    `;
+                } else {
+                    videoContainer.innerHTML = `
+                        <video controls playsinline class="w-full h-full object-cover rounded-2xl">
+                            <source src="${url}" type="video/mp4">
+                            Tu navegador no soporta la reproducción de video.
+                        </video>
+                    `;
+                }
+            }
+
+            document.getElementById("link-contacto-wa").href = `https://wa.me/${CONFIG_SITIO.whatsappNumero}`;
+            document.getElementById("link-contacto-ig").href = CONFIG_SITIO.instagramUrl;
+            document.getElementById("link-contacto-tt").href = CONFIG_SITIO.tiktokUrl;
+        }
+
+        function convertirUrlYouTubeAEmbed(url) {
+            const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+            const match = url.match(regExp);
+            return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : null;
+        }
+
+        // Navegación del menú Inicio y Ofertas
+        function irAlInicio(e) {
+            if (e) e.preventDefault();
+            ["modal-contacto", "modal-buscador", "modal-categorias", "modal-agotados"].forEach(cerrarModal);
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function irAOfertasSemana(e) {
+            if (e) e.preventDefault();
+            const panel = document.getElementById("panel-ofertas-semana");
+            if (panel.classList.contains("hidden")) {
+                toggleCatalogoOfertas();
+            }
+            filtrarPorCategoria("Todas");
+            document.getElementById("ofertas-semana").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // 2. Hero Rotativo de 6 Escenas con Fundido Suave (8.5 segundos por escena)
+        function iniciarHeroRotativo() {
+            const container = document.getElementById("hero-slides-container");
+            const dotsContainer = document.getElementById("hero-dots");
+
+            ESCENAS_HERO.forEach((escena, idx) => {
+                const slide = document.createElement("div");
+                slide.id = `hero-slide-${idx}`;
+                slide.className = `absolute inset-0 bg-cover transition-opacity duration-1000 ease-in-out ${idx === 0 ? "opacity-100 scale-100" : "opacity-0 scale-105"}`;
+                slide.style.backgroundPosition = escena.posicion || "center center";
+                slide.style.backgroundImage = `url('${escena.imagen}'), url('${escena.fallback}')`;
+                container.appendChild(slide);
+
+                const dot = document.createElement("button");
+                dot.type = "button";
+                dot.ariaLabel = `Ver escena ${idx + 1}`;
+                dot.className = `h-2.5 rounded-full transition-all duration-300 ${idx === 0 ? "w-7 bg-cyan-400" : "w-2.5 bg-white/45 hover:bg-white/80"}`;
+                dot.onclick = () => cambiarEscenaHero(idx, true);
+                dotsContainer.appendChild(dot);
+            });
+
+            intervaloHero = setInterval(() => {
+                const siguiente = (indiceEscena + 1) % ESCENAS_HERO.length;
+                cambiarEscenaHero(siguiente, false);
+            }, CONFIG_SITIO.tiempoRotacionHeroMs);
+        }
+
+        function cambiarEscenaHero(nuevoIndice, reiniciarTimer) {
+            if (nuevoIndice === indiceEscena) return;
+
+            const sub1 = document.getElementById("hero-subtitulo-1");
+            const sub2 = document.getElementById("hero-subtitulo-2");
+            const etiqueta = document.getElementById("hero-etiqueta");
+            const dots = document.getElementById("hero-dots").children;
+
+            sub1.classList.add("opacity-0");
+            sub2.classList.add("opacity-0");
+
+            document.getElementById(`hero-slide-${indiceEscena}`).classList.replace("opacity-100", "opacity-0");
+            document.getElementById(`hero-slide-${nuevoIndice}`).classList.replace("opacity-0", "opacity-100");
+
+            dots[indiceEscena].className = "h-2.5 w-2.5 rounded-full bg-white/45 hover:bg-white/80 transition-all duration-300";
+            dots[nuevoIndice].className = "h-2.5 w-7 rounded-full bg-cyan-400 transition-all duration-300";
+
+            setTimeout(() => {
+                etiqueta.textContent = ESCENAS_HERO[nuevoIndice].etiqueta;
+                sub1.textContent = ESCENAS_HERO[nuevoIndice].subtituloPrincipal;
+                sub2.textContent = ESCENAS_HERO[nuevoIndice].subtituloSecundario;
+                sub1.classList.remove("opacity-0");
+                sub2.classList.remove("opacity-0");
+            }, 350);
+
+            indiceEscena = nuevoIndice;
+
+            if (reiniciarTimer) {
+                clearInterval(intervaloHero);
+                intervaloHero = setInterval(() => {
+                    cambiarEscenaHero((indiceEscena + 1) % ESCENAS_HERO.length, false);
+                }, CONFIG_SITIO.tiempoRotacionHeroMs);
+            }
+        }
+        // Registrar clic hacia Mercado Libre para mostrar recordatorio al regresar (solo en la sesión de ese usuario)
+        function registrarSalidaAMercadoLibre(tituloProducto) {
+            sessionStorage.setItem("visito_ml_hyt", JSON.stringify({
+                producto: tituloProducto,
+                timestamp: Date.now()
+            }));
+        }
+
+        function configurarDeteccionRetornoML() {
+            document.addEventListener("visibilitychange", () => {
+                if (document.visibilityState === "visible") {
+                    const visita = sessionStorage.getItem("visito_ml_hyt");
+                    const bannerBuscador = document.getElementById("banner-retorno-ml-buscador");
+                    if (visita && bannerBuscador) {
+                        bannerBuscador.classList.remove("hidden");
+                    }
+                }
+            });
+        }
+
+        // 3. Tarjeta reutilizable de producto
+        function crearTarjetaProductoHTML(prod) {
+            const tituloEscapado = prod.titulo.replace(/'/g, "\\'");
+            return `
+                <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-40 sm:h-44 bg-white border-b border-slate-100 overflow-hidden p-3 flex items-center justify-center">
+                            <img src="${prod.imagen}" alt="${prod.titulo}" loading="lazy" onerror="this.src='https://placehold.co/600x450/e2e8f0/1e293b?text=Hogar+y+Tecnologia'" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500">
+                            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-blue-600/95 text-white text-[10px] font-bold shadow">
+                                ${prod.badge || "Oferta"}
+                            </span>
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-slate-900/80 backdrop-blur-sm text-emerald-300 text-[10px] font-semibold">
+                                <i class="fa-solid fa-truck-fast mr-1"></i> Envío Rápido
+                            </span>
+                        </div>
+                        <div class="p-4">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-blue-600">
+                                ${prod.categoria}
+                            </span>
+                            <h3 class="font-sans font-bold text-xs sm:text-sm text-slate-900 mt-1 leading-snug">
+                                ${prod.titulo}
+                            </h3>
+                            <p class="mt-1.5 text-[11px] sm:text-xs text-slate-500 leading-relaxed">
+                                ${prod.descripcion}
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-4 pb-4 pt-1">
+                        <a href="${prod.linkAfiliado}" onclick="registrarSalidaAMercadoLibre('${tituloEscapado}')" target="_blank" rel="noopener noreferrer nofollow" class="w-full py-2.5 px-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs sm:text-sm text-center shadow-sm transition flex items-center justify-center gap-2">
+                            <span>Consultar + / Comprar</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+                        </a>
+                    </div>
+                </article>
+            `;
+        }
+
+        // 4. Ofertas de la Semana y Categorías
+        function toggleCatalogoOfertas() {
+            const panel = document.getElementById("panel-ofertas-semana");
+            const icono = document.getElementById("icono-toggle-ofertas");
+            panel.classList.toggle("hidden");
+            icono.classList.toggle("rotate-180");
+        }
+
+        function renderizarFiltrosCategorias() {
+            const categorias = ["Todas", ...CATEGORIAS_RUBROS.map(c => c.nombre)];
+            const contenedor = document.getElementById("filtros-categorias");
+
+            contenedor.innerHTML = categorias.map(cat => `
+                <button type="button" onclick="filtrarPorCategoria('${cat}')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition ${
+                    categoriaActiva === cat
+                        ? "bg-blue-600 text-white shadow"
+                        : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                }">
+                    ${cat}
+                </button>
+            `).join("");
+        }
+
+        function filtrarPorCategoria(cat) {
+            categoriaActiva = cat;
+            renderizarFiltrosCategorias();
+            renderizarOfertasSemana();
+        }
+
+        function renderizarOfertasSemana() {
+            const grilla = document.getElementById("grilla-ofertas");
+            const filtrados = categoriaActiva === "Todas"
+                ? catalogoProductos
+                : catalogoProductos.filter(p => p.categoria === categoriaActiva);
+
+            if (filtrados.length === 0) {
+                grilla.innerHTML = `<p class="col-span-full text-center py-8 text-slate-500 text-sm">Aún no hay productos cargados en esta categoría.</p>`;
+                return;
+            }
+            grilla.innerHTML = filtrados.map(crearTarjetaProductoHTML).join("");
+        }
+
+        // Modal de Categorías (Punto 11)
+        function abrirModalCategorias() {
+            const modal = document.getElementById("modal-categorias");
+            if (!modal) return;
+            if (!categoriaModalActiva && CATEGORIAS_RUBROS.length > 0) {
+                categoriaModalActiva = CATEGORIAS_RUBROS[0].nombre;
+            }
+            abrirModal("modal-categorias");
+            renderizarRubrosModal();
+            renderizarProductosModalCategoria(categoriaModalActiva);
+        }
+
+        function renderizarRubrosModal() {
+            const contenedor = document.getElementById("lista-rubros-modal");
+            contenedor.innerHTML = CATEGORIAS_RUBROS.map(rubro => {
+                const activo = rubro.nombre === categoriaModalActiva;
+                return `
+                    <button type="button" onclick="seleccionarRubroModal('${rubro.nombre}')" class="p-3 rounded-2xl border text-left transition flex flex-col justify-between ${
+                        activo
+                            ? "bg-blue-600 text-white border-blue-600 shadow-md"
+                            : "bg-slate-50 hover:bg-blue-50 text-slate-800 border-slate-200"
+                    }">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center text-sm mb-2 ${
+                            activo ? "bg-white/20 text-white" : "bg-blue-100 text-blue-600"
+                        }">
+                            <i class="fa-solid ${rubro.icono}"></i>
+                        </span>
+                        <span class="font-bold text-xs sm:text-sm leading-tight">${rubro.nombre}</span>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function seleccionarRubroModal(nombreRubro) {
+            categoriaModalActiva = nombreRubro;
+            renderizarRubrosModal();
+            renderizarProductosModalCategoria(nombreRubro);
+        }
+
+        function renderizarProductosModalCategoria(nombreRubro) {
+            const contenedor = document.getElementById("contenido-categoria-modal");
+            const rubroInfo = CATEGORIAS_RUBROS.find(r => r.nombre === nombreRubro);
+            const productosRubro = catalogoProductos.filter(p => p.categoria === nombreRubro);
+
+            contenedor.innerHTML = `
+                <div class="mb-5">
+                    <h4 class="font-bitter font-bold text-lg sm:text-xl text-slate-900">${nombreRubro}</h4>
+                    <p class="text-xs sm:text-sm text-slate-500">${rubroInfo ? rubroInfo.desc : ""}</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    ${productosRubro.length > 0
+                        ? productosRubro.map(crearTarjetaProductoHTML).join("")
+                        : `<p class="col-span-full text-center py-10 text-slate-500 text-sm">Próximamente sumaremos productos en este rubro.</p>`
+                    }
+                </div>
+            `;
+        }
+
+        // 5. Grilla de "Lo más buscado del mes" (6 productos: 3 arriba y 3 abajo)
+        function renderizarMasBuscados() {
+            const grilla = document.getElementById("grilla-mas-buscados");
+            const destacados = catalogoProductos.filter(p => p.masBuscado).slice(0, 6);
+            grilla.innerHTML = destacados.map(crearTarjetaProductoHTML).join("");
+        }
+
+        // 6. Acordeón de "¿Por qué elegirnos...?" en color Verde Clarito (Punto 10)
+        function renderizarAcordeon() {
+            const contenedor = document.getElementById("acordeon-porque-elegirnos");
+            contenedor.innerHTML = ACORDEON_ITEMS.map((item, index) => `
+                <div class="bg-emerald-50/90 border border-emerald-200 rounded-2xl shadow-sm overflow-hidden transition">
+                    <button type="button" onclick="toggleAcordeon(${index})" class="w-full px-5 sm:px-6 py-4 sm:py-5 text-left flex items-center justify-between gap-4 bg-emerald-100/75 hover:bg-emerald-200/75 transition">
+                        <span class="font-bitter font-bold text-base sm:text-lg text-emerald-950">
+                            ${item.titulo}
+                        </span>
+                        <span id="acordeon-icon-${index}" class="w-8 h-8 rounded-full bg-emerald-200 text-emerald-800 flex items-center justify-center shrink-0 transition-transform duration-300">
+                            <i class="fa-solid fa-chevron-down text-xs"></i>
+                        </span>
+                    </button>
+                    <div id="acordeon-body-${index}" class="hidden px-5 sm:px-6 pb-5 pt-3 text-sm sm:text-base text-emerald-950/90 bg-emerald-50/60 leading-relaxed border-t border-emerald-200/80">
+                        ${item.contenido}
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function toggleAcordeon(index) {
+            const body = document.getElementById(`acordeon-body-${index}`);
+            const icon = document.getElementById(`acordeon-icon-${index}`);
+            body.classList.toggle("hidden");
+            icon.classList.toggle("rotate-180");
+        }
+
+        // 7. Buscador Inteligente + Registro Automático de Búsquedas no Encontradas
+        let timerRegistroBusqueda = null;
+
+        function ejecutarBusqueda() {
+            const termino = document.getElementById("input-buscador").value.trim().toLowerCase();
+            const contenedor = document.getElementById("resultados-buscador");
+
+            if (!termino) {
+                const sugeridos = catalogoProductos.slice(0, 3);
+                contenedor.innerHTML = `
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                        Sugerencias destacadas del catálogo
+                    </p>
+                    <div class="space-y-3">
+                        ${sugeridos.map(p => crearFilaResultadoBuscador(p)).join("")}
+                    </div>
+                `;
+                return;
+            }
+
+            const coincidencias = catalogoProductos.filter(p =>
+                p.titulo.toLowerCase().includes(termino) ||
+                p.descripcion.toLowerCase().includes(termino) ||
+                p.categoria.toLowerCase().includes(termino)
+            );
+
+            if (coincidencias.length > 0) {
+                contenedor.innerHTML = `
+                    <p class="text-xs font-semibold text-emerald-700">
+                        Encontramos ${coincidencias.length} opción(es) relacionada(s) con "${termino}":
+                    </p>
+                    <div class="space-y-3">
+                        ${coincidencias.map(p => crearFilaResultadoBuscador(p)).join("")}
+                    </div>
+                `;
+            } else {
+                // Guardar automáticamente la búsqueda sin resultado tras breve pausa de escritura
+                clearTimeout(timerRegistroBusqueda);
+                if (termino.length >= 3) {
+                    timerRegistroBusqueda = setTimeout(() => {
+                        guardarBusquedaSinResultado(termino);
+                    }, 1200);
+                }
+
+                const alternativas = catalogoProductos.filter(p => p.masBuscado).slice(0, 3);
+                const msgWhatsapp = encodeURIComponent(`Hola Hogar y Tecnología! Estaba buscando "${termino}" en su web y quería consultar si tienen enlace o recomendación en Mercado Libre.`);
+
+                contenedor.innerHTML = `
+                    <div class="p-4 sm:p-5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950">
+                        <p class="font-bitter font-bold text-base sm:text-lg text-amber-900">
+                            "Disculpe pero aun no cargamos este producto...!"
+                        </p>
+                        <p class="mt-1.5 text-xs sm:text-sm text-amber-800 leading-relaxed">
+                            Ya dejamos anotado tu interés para sumarlo pronto. Mientras tanto, podés tocar cualquiera de nuestras ofertas destacadas de abajo para entrar a Mercado Libre y explorar opciones similares, o pedirnos el enlace directo por WhatsApp:
+                        </p>
+                        <div class="mt-3">
+                            <a href="https://wa.me/${CONFIG_SITIO.whatsappNumero}?text=${msgWhatsapp}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp"></i> Pedir enlace por WhatsApp (${CONFIG_SITIO.whatsappTextoMostrar})
+                            </a>
+                        </div>
+                    </div>
+
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-500 pt-2">
+                        Alternativas y ofertas recomendadas en Mercado Libre:
+                    </p>
+                    <div class="space-y-3">
+                        ${alternativas.map(p => crearFilaResultadoBuscador(p)).join("")}
+                    </div>
+                `;
+            }
+        }
+
+        function guardarBusquedaSinResultado(termino) {
+            if (termino === ultimoTerminoRegistrado) return;
+            ultimoTerminoRegistrado = termino;
+
+            const historial = JSON.parse(localStorage.getItem("busquedas_fallidas_hyt") || "[]");
+            historial.unshift({
+                id: Date.now(),
+                termino: termino,
+                fecha: new Date().toLocaleString("es-AR")
+            });
+            localStorage.setItem("busquedas_fallidas_hyt", JSON.stringify(historial.slice(0, 100)));
+        }
+
+        function crearFilaResultadoBuscador(prod) {
+            const tituloEscapado = prod.titulo.replace(/'/g, "\\'");
+            return `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 hover:border-blue-300 bg-white transition">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${prod.imagen}" alt="${prod.titulo}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-100">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-blue-600">${prod.categoria}</span>
+                            <h4 class="font-bold text-sm text-slate-900 truncate">${prod.titulo}</h4>
+                            <p class="text-xs text-slate-500 truncate">${prod.descripcion}</p>
+                        </div>
+                    </div>
+                    <a href="${prod.linkAfiliado}" onclick="registrarSalidaAMercadoLibre('${tituloEscapado}')" target="_blank" rel="noopener noreferrer nofollow" class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs shrink-0 transition flex items-center gap-1.5">
+                        <span>Consultar + / Comprar</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </a>
+                </div>
+            `;
+        }
+
+        function limpiarBusqueda() {
+            const input = document.getElementById("input-buscador");
+            input.value = "";
+            input.focus();
+            ejecutarBusqueda();
+        }
+
+        // 8. Reporte de Productos Agotados desde Menú Principal
+        function enviarReporteAgotado(e) {
+            if (e) e.preventDefault();
+            const campo = document.getElementById("input-producto-agotado");
+            const texto = campo.value.trim();
+            if (!texto) {
+                campo.focus();
+                return;
+            }
+            const reportes = JSON.parse(localStorage.getItem("reportes_agotados_hyt") || "[]");
+            reportes.unshift({
+                id: Date.now(),
+                producto: texto,
+                fecha: new Date().toLocaleString("es-AR")
+            });
+            localStorage.setItem("reportes_agotados_hyt", JSON.stringify(reportes));
+
+            campo.value = "";
+            document.getElementById("mensaje-confirmacion-reporte").classList.remove("hidden");
+        }
+
+        function enviarReportePorWhatsapp() {
+            const texto = document.getElementById("input-producto-agotado").value.trim();
+            const detalle = texto ? `"${texto}"` : "un producto de la web";
+            const msg = encodeURIComponent(`Hola Hogar y Tecnología! Quería avisarles que en Mercado Libre figura agotado o dado de baja: ${detalle}`);
+            window.open(`https://wa.me/${CONFIG_SITIO.whatsappNumero}?text=${msg}`, "_blank", "noopener,noreferrer");
+        }
+
+        // 9. PANEL OCULTO DE ADMINISTRACIÓN (Ctrl + Shift + A o Triple Clic en Logo)
+        function configurarAtajosAdmin() {
+            document.addEventListener("keydown", (e) => {
+                if (e.ctrlKey && e.shiftKey && (e.key === "A" || e.key === "a")) {
+                    e.preventDefault();
+                    solicitarAccesoAdmin();
+                }
+            });
+        }
+
+        function registrarClicLogo() {
+            clicsLogoContador++;
+            clearTimeout(timerClicsLogo);
+            if (clicsLogoContador >= 3) {
+                clicsLogoContador = 0;
+                solicitarAccesoAdmin();
+            } else {
+                timerClicsLogo = setTimeout(() => {
+                    clicsLogoContador = 0;
+                }, 700);
+            }
+        }
+
+        function solicitarAccesoAdmin() {
+            document.getElementById("error-password-admin").classList.add("hidden");
+            document.getElementById("input-password-admin").value = "";
+            abrirModal("modal-login-admin");
+            setTimeout(() => document.getElementById("input-password-admin").focus(), 100);
+        }
+
+        function verificarPasswordAdmin(e) {
+            if (e) e.preventDefault();
+            const passIngresada = document.getElementById("input-password-admin").value;
+            if (passIngresada === CONFIG_SITIO.passwordAdmin) {
+                cerrarModal("modal-login-admin");
+                abrirPanelAdmin();
+            } else {
+                document.getElementById("error-password-admin").classList.remove("hidden");
+            }
+        }
+
+        function abrirPanelAdmin() {
+            actualizarIndicadorNubeAdmin();
+            actualizarContadoresAdmin();
+            renderizarListaProductosAdmin();
+            renderizarRegistrosAdmin();
+            cambiarTabAdmin("alta");
+            abrirModal("modal-panel-admin");
+        }
+
+        function cambiarTabAdmin(tab) {
+            const tabs = ["alta", "lista", "registros", "nube"];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-admin-${t}`);
+                const vista = document.getElementById(`vista-admin-${t}`);
+                if (!btn || !vista) return;
+                if (t === tab) {
+                    btn.className = "px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white text-blue-600 border-t border-x border-slate-200";
+                    vista.classList.remove("hidden");
+                } else {
+                    btn.className = "px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-slate-600 hover:text-slate-900";
+                    vista.classList.add("hidden");
+                }
+            });
+            if (tab === "lista") renderizarListaProductosAdmin();
+            if (tab === "registros") renderizarRegistrosAdmin();
+            if (tab === "nube") actualizarIndicadorNubeAdmin();
+        }
+
+        // Lector automático de metadatos al pegar enlace de Mercado Libre (estilo WhatsApp)
+        let ultimoLinkConsultado = "";
+
+        async function autocompletarDesdeEnlaceML(forzar = false) {
+            const rawInput = document.getElementById("admin-prod-link").value.trim();
+            const estadoEl = document.getElementById("estado-autocompletado-ml");
+            if (!rawInput) return;
+
+            // Extraer solo la URL si vino acompañada de texto al compartir desde el celular
+            const urlMatch = rawInput.match(/https?:\/\/[^\s]+/);
+            if (!urlMatch) return;
+            const urlLimpia = urlMatch[0];
+            if (urlLimpia !== rawInput) {
+                document.getElementById("admin-prod-link").value = urlLimpia;
+            }
+
+            if (!forzar && urlLimpia === ultimoLinkConsultado) return;
+            ultimoLinkConsultado = urlLimpia;
+
+            // Si además del link venía texto pegado junto desde la app de ML, lo aprovechamos de inmediato
+            const textoExtra = rawInput.replace(urlLimpia, "").trim();
+            if (textoExtra && !document.getElementById("admin-prod-titulo").value) {
+                document.getElementById("admin-prod-titulo").value = textoExtra.split(/\n+/)[0].slice(0, 120);
+            }
+
+            estadoEl.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-blue-600 mr-1"></i> Obteniendo foto y título del enlace de Mercado Libre...`;
+
+            try {
+                const resp = await fetch(`https://api.microlink.io/?url=${encodeURIComponent(urlLimpia)}`);
+                const data = await resp.json();
+
+                if (data && data.status === "success" && data.data) {
+                    const tituloDetectado = (data.data.title || "").replace(/\s*\|\s*MercadoLibre.*$/i, "").trim();
+                    const imagenDetectada = data.data.image && data.data.image.url ? data.data.image.url : "";
+
+                    if (tituloDetectado) {
+                        document.getElementById("admin-prod-titulo").value = tituloDetectado;
+                    }
+                    if (imagenDetectada) {
+                        document.getElementById("admin-prod-img").value = imagenDetectada;
+                        document.getElementById("admin-preview-img").src = imagenDetectada;
+                    }
+
+                    if (tituloDetectado || imagenDetectada) {
+                        estadoEl.innerHTML = `<span class="text-emerald-700 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i> ¡Listo! Se cargaron automáticamente los datos del producto. Elegí el rubro y tocá Guardar.</span>`;
+                        return;
+                    }
+                }
+                throw new Error("Sin metadatos");
+            } catch (err) {
+                estadoEl.innerHTML = `<span class="text-amber-800 font-medium"><i class="fa-solid fa-circle-info mr-1"></i> Mercado Libre protegió la vista previa automática de este enlace: escribí el título breve abajo y pegá o elegí la imagen.</span>`;
+            }
+        }
+
+        function actualizarImgPreviewManual() {
+            const url = document.getElementById("admin-prod-img").value.trim();
+            if (url) {
+                document.getElementById("admin-preview-img").src = url;
+            }
+        }
+
+        function cargarImagenLocalAdmin(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById("admin-prod-img").value = e.target.result;
+                document.getElementById("admin-preview-img").src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function guardarProductoAdmin(e) {
+            e.preventDefault();
+            const idExistente = document.getElementById("admin-prod-id").value;
+            const titulo = document.getElementById("admin-prod-titulo").value.trim();
+            const esBuscado = document.getElementById("admin-prod-buscado").checked;
+
+            const nuevoProd = {
+                id: idExistente || `prod-${Date.now()}`,
+                titulo: titulo,
+                descripcion: "Consultá precio actualizado, cuotas y envío rápido directamente en Mercado Libre Argentina.",
+                categoria: document.getElementById("admin-prod-categoria").value,
+                masBuscado: esBuscado,
+                ofertaSemana: document.getElementById("admin-prod-oferta").checked,
+                badge: esBuscado ? "Más Buscado" : "Oferta Semana",
+                imagen: document.getElementById("admin-prod-img").value.trim() || "https://placehold.co/600x450/e2e8f0/1e293b?text=Hogar+y+Tecnologia",
+                linkAfiliado: document.getElementById("admin-prod-link").value.trim()
+            };
+
+            if (idExistente) {
+                const idx = catalogoProductos.findIndex(p => p.id === idExistente);
+                if (idx !== -1) catalogoProductos[idx] = nuevoProd;
+            } else {
+                catalogoProductos.unshift(nuevoProd);
+            }
+
+            guardarCatalogoEnStorage();
+            limpiarFormularioAdmin();
+            actualizarContadoresAdmin();
+            cambiarTabAdmin("lista");
+        }
+
+        function limpiarFormularioAdmin() {
+            document.getElementById("form-producto-admin").reset();
+            document.getElementById("admin-prod-id").value = "";
+            ultimoLinkConsultado = "";
+            document.getElementById("admin-preview-img").src = "https://placehold.co/300x300/e2e8f0/475569?text=Vista+Previa";
+            document.getElementById("estado-autocompletado-ml").textContent = "Al pegar el enlace, el sistema busca automáticamente la imagen y el título del producto igual que en un estado de WhatsApp.";
+            document.getElementById("admin-prod-oferta").checked = true;
+        }
+
+        function editarProductoAdmin(id) {
+            const prod = catalogoProductos.find(p => p.id === id);
+            if (!prod) return;
+
+            document.getElementById("admin-prod-id").value = prod.id;
+            document.getElementById("admin-prod-titulo").value = prod.titulo;
+            document.getElementById("admin-prod-link").value = prod.linkAfiliado;
+            document.getElementById("admin-prod-categoria").value = prod.categoria;
+            document.getElementById("admin-prod-img").value = prod.imagen;
+            document.getElementById("admin-preview-img").src = prod.imagen;
+            document.getElementById("admin-prod-oferta").checked = !!prod.ofertaSemana;
+            document.getElementById("admin-prod-buscado").checked = !!prod.masBuscado;
+
+            cambiarTabAdmin("alta");
+        }
+
+        function eliminarProductoAdmin(id) {
+            catalogoProductos = catalogoProductos.filter(p => p.id !== id);
+            guardarCatalogoEnStorage();
+            actualizarContadoresAdmin();
+            renderizarListaProductosAdmin();
+        }
+
+        function renderizarListaProductosAdmin() {
+            const contenedor = document.getElementById("lista-productos-admin");
+            contenedor.innerHTML = catalogoProductos.map(p => `
+                <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 bg-slate-50">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <img src="${p.imagen}" alt="${p.titulo}" class="w-12 h-12 rounded-xl object-cover bg-white shrink-0">
+                        <div class="min-w-0">
+                            <span class="text-[10px] font-bold uppercase text-blue-600">${p.categoria} ${p.masBuscado ? "• Top 6" : ""}</span>
+                            <h5 class="font-bold text-sm text-slate-900 truncate">${p.titulo}</h5>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="editarProductoAdmin('${p.id}')" class="px-3 py-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 text-xs font-bold">
+                            Editar
+                        </button>
+                        <button type="button" onclick="eliminarProductoAdmin('${p.id}')" class="px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold">
+                            Eliminar
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function renderizarRegistrosAdmin() {
+            const busquedas = JSON.parse(localStorage.getItem("busquedas_fallidas_hyt") || "[]");
+            const agotados = JSON.parse(localStorage.getItem("reportes_agotados_hyt") || "[]");
+
+            const contBusquedas = document.getElementById("lista-busquedas-fallidas");
+            contBusquedas.innerHTML = busquedas.length === 0
+                ? `<p class="text-xs text-slate-500 italic">No hay búsquedas sin resultados registradas todavía.</p>`
+                : busquedas.map(b => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm">
+                        <div>
+                            <span class="font-bold text-slate-900">"${b.termino}"</span>
+                            <span class="text-xs text-slate-500 ml-2">${b.fecha}</span>
+                        </div>
+                        <button type="button" onclick="borrarItemBusqueda(${b.id})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-2 py-1">
+                            Borrar
+                        </button>
+                    </div>
+                `).join("");
+
+            const contAgotados = document.getElementById("lista-reportes-agotados-admin");
+            contAgotados.innerHTML = agotados.length === 0
+                ? `<p class="text-xs text-slate-500 italic">No hay reportes de productos agotados todavía.</p>`
+                : agotados.map(r => `
+                    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-rose-50/70 border border-rose-200 text-xs sm:text-sm">
+                        <div>
+                            <span class="font-bold text-slate-900">${r.producto}</span>
+                            <span class="text-xs text-slate-500 ml-2">${r.fecha}</span>
+                        </div>
+                        <button type="button" onclick="borrarItemAgotado(${r.id})" class="text-rose-600 hover:text-rose-800 font-bold text-xs px-2 py-1">
+                            Borrar
+                        </button>
+                    </div>
+                `).join("");
+
+            actualizarContadoresAdmin();
+        }
+
+        function borrarItemBusqueda(id) {
+            const busquedas = JSON.parse(localStorage.getItem("busquedas_fallidas_hyt") || "[]").filter(b => b.id !== id);
+            localStorage.setItem("busquedas_fallidas_hyt", JSON.stringify(busquedas));
+            renderizarRegistrosAdmin();
+        }
+
+        function borrarTodoRegistroBusquedas() {
+            localStorage.removeItem("busquedas_fallidas_hyt");
+            renderizarRegistrosAdmin();
+        }
+
+        function borrarItemAgotado(id) {
+            const agotados = JSON.parse(localStorage.getItem("reportes_agotados_hyt") || "[]").filter(r => r.id !== id);
+            localStorage.setItem("reportes_agotados_hyt", JSON.stringify(agotados));
+            renderizarRegistrosAdmin();
+        }
+
+        function borrarTodoRegistroAgotados() {
+            localStorage.removeItem("reportes_agotados_hyt");
+            renderizarRegistrosAdmin();
+        }
+
+        function actualizarContadoresAdmin() {
+            document.getElementById("contador-admin-prods").textContent = catalogoProductos.length;
+            const b = JSON.parse(localStorage.getItem("busquedas_fallidas_hyt") || "[]").length;
+            const a = JSON.parse(localStorage.getItem("reportes_agotados_hyt") || "[]").length;
+            document.getElementById("contador-admin-logs").textContent = b + a;
+        }
+
+        function exportarCodigoCatalogo() {
+            const codigo = `const CATALOGO_PRODUCTOS_BASE = ${JSON.stringify(catalogoProductos, null, 4)};`;
+            const areaTemp = document.createElement("textarea");
+            areaTemp.value = codigo;
+            document.body.appendChild(areaTemp);
+            areaTemp.select();
+            document.execCommand("copy");
+            document.body.removeChild(areaTemp);
+            document.getElementById("aviso-exportacion-admin").classList.remove("hidden");
+        }
+
+        // 10. Manejo de Modales y Menú Móvil
+        function abrirModal(id) {
+            const modal = document.getElementById(id);
+            if (!modal) return;
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            if (id === "modal-buscador") {
+                const visita = sessionStorage.getItem("visito_ml_hyt");
+                const bannerBuscador = document.getElementById("banner-retorno-ml-buscador");
+                if (visita && bannerBuscador) {
+                    bannerBuscador.classList.remove("hidden");
+                }
+                setTimeout(() => document.getElementById("input-buscador").focus(), 100);
+            }
+            if (id === "modal-agotados") {
+                document.getElementById("mensaje-confirmacion-reporte").classList.add("hidden");
+                setTimeout(() => document.getElementById("input-producto-agotado").focus(), 100);
+            }
+        }
+
+        function cerrarModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function toggleMenuMovil() {
+            document.getElementById("menu-movil").classList.toggle("hidden");
+        }
+
+        function cerrarMenuMovil() {
+            document.getElementById("menu-movil").classList.add("hidden");
+        }
+
+        function confirmarSalidaDefinitiva() {
+            try {
+                window.close();
+            } catch (e) {}
+
+            // Si el navegador bloquea window.close() por seguridad en pestañas abiertas manualmente,
+            // se muestra una pantalla de despedida limpia con opción de volver cuando quiera.
+            setTimeout(() => {
+                document.body.innerHTML = `
+                    <div class="min-h-screen bg-slate-950 text-white flex flex-col items-center justify-center p-6 text-center">
+                        <div class="w-16 h-16 rounded-full bg-blue-600/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-2xl mb-4">
+                            <i class="fa-solid fa-hand-peace"></i>
+                        </div>
+                        <h1 class="font-bitter font-bold text-2xl sm:text-3xl">¡Gracias por visitar Hogar y Tecnología!</h1>
+                        <p class="mt-2 text-sm text-slate-400 max-w-md">Ya podés cerrar esta pestaña o ventana con tranquilidad. Cuando quieras volver, te esperamos.</p>
+                        <button type="button" onclick="window.location.reload()" class="mt-6 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs sm:text-sm font-bold transition">
+                            Volver a entrar
+                        </button>
+                    </div>
+                `;
+            }, 150);
+        }
+
+        window.addEventListener("click", (e) => {
+            ["modal-contacto", "modal-buscador", "modal-categorias", "modal-agotados", "modal-login-admin", "modal-salir"].forEach(id => {
+                if (e.target.id === id) cerrarModal(id);
+            });
+        });
+    </script>
+</body>
+</html>
