@@ -114,10 +114,9 @@
 
         // RUBROS OFICIALES PARA EL MODAL DE CATEGORÍAS Y FILTROS
         const CATEGORIAS_RUBROS = [
-            { nombre: "Electrónica y TV", icono: "fa-tv", desc: "Smart TV, cámaras de seguridad y gadgets" },
             { nombre: "Audio y Auriculares", icono: "fa-headphones", desc: "Auriculares inalámbricos y parlantes Bluetooth" },
-            { nombre: "Computación y Oficina", icono: "fa-laptop", desc: "Notebooks, proyectores y accesorios Home Office" },
-            { nombre: "Cocina y Electrohogar", icono: "fa-fire-burner", desc: "Freidoras de aire, licuadoras, batidoras y aspiradoras" },
+            { nombre: "Electrónica y Computación", icono: "fa-laptop", desc: "Smart TV, notebooks, cámaras, proyectores y accesorios" },
+            { nombre: "Cocina y Hogar", icono: "fa-fire-burner", desc: "Freidoras de aire, licuadoras, batidoras y aspiradoras" },
             { nombre: "Herramientas y Jardín", icono: "fa-screwdriver-wrench", desc: "Taladros inalámbricos, amoladoras y maletines" },
             { nombre: "Climatización y Energía", icono: "fa-fan", desc: "Ventiladores de techo, inversores e infladores auto" }
         ];
@@ -128,7 +127,7 @@
                 id: "prod-1",
                 titulo: "Licuadora Philips 8 Velocidades Jarra Reforzada",
                 descripcion: "Motor de alta potencia, cuchillas de acero inoxidable y función pulsar para licuados perfectos.",
-                categoria: "Cocina y Electrohogar",
+                categoria: "Cocina y Hogar",
                 masBuscado: true,
                 ofertaSemana: true,
                 badge: "Más Buscado",
@@ -139,7 +138,7 @@
                 id: "prod-2",
                 titulo: "TV Sanyo 50\" Smart 4K UHD Android TV",
                 descripcion: "Imagen Ultra HD, control por voz, Netflix, YouTube y sonido envolvente para tu living.",
-                categoria: "Electrónica y TV",
+                categoria: "Electrónica y Computación",
                 masBuscado: true,
                 ofertaSemana: true,
                 badge: "Oferta Top",
@@ -150,7 +149,7 @@
                 id: "prod-3",
                 titulo: "Freidora de Aire Digital 5.5L Sin Aceite",
                 descripcion: "Panel táctil con 8 programas preestablecidos, canasto antiadherente y cocción rápida y saludable.",
-                categoria: "Cocina y Electrohogar",
+                categoria: "Cocina y Hogar",
                 masBuscado: true,
                 ofertaSemana: true,
                 badge: "Envío Rápido",
@@ -183,7 +182,7 @@
                 id: "prod-6",
                 titulo: "Cámara de Seguridad Wi-Fi Exterior Visión Nocturna",
                 descripcion: "Control desde el celular, detección de movimiento, audio bidireccional y resistencia a la lluvia.",
-                categoria: "Electrónica y TV",
+                categoria: "Electrónica y Computación",
                 masBuscado: true,
                 ofertaSemana: true,
                 badge: "Seguridad Hogar",
@@ -216,7 +215,7 @@
                 id: "prod-9",
                 titulo: "Notebook 15.6\" Full HD Ryzen / Intel 16GB RAM SSD 512GB",
                 descripcion: "Ideal para trabajo, estudio y oficina. Arranque ultrarrápido, teclado numérico y gran autonomía.",
-                categoria: "Computación y Oficina",
+                categoria: "Electrónica y Computación",
                 masBuscado: false,
                 ofertaSemana: true,
                 badge: "Home Office",
@@ -238,7 +237,7 @@
                 id: "prod-11",
                 titulo: "Aspiradora Inalámbrica Vertical 2 en 1 Filtro HEPA",
                 descripcion: "Liviana, sin cables molestos, ideal para pisos, alfombras, sillones y el interior del vehículo.",
-                categoria: "Cocina y Electrohogar",
+                categoria: "Cocina y Hogar",
                 masBuscado: false,
                 ofertaSemana: true,
                 badge: "Práctica",
@@ -838,7 +837,7 @@
                 </button>
             </div>
             <div class="p-5 sm:p-6 overflow-y-auto space-y-6">
-                <div id="lista-rubros-modal" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+                <div id="lista-rubros-modal" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
                     <!-- Se genera por JS -->
                 </div>
                 <div id="contenido-categoria-modal">
@@ -1034,10 +1033,9 @@
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 mb-1">2. Elegí el Rubro / Categoría *</label>
                                 <select id="admin-prod-categoria" class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm bg-white font-medium">
-                                    <option value="Cocina y Electrohogar">Cocina y Electrohogar</option>
-                                    <option value="Electrónica y TV">Electrónica y TV</option>
+                                    <option value="Cocina y Hogar">Cocina y Hogar</option>
+                                    <option value="Electrónica y Computación">Electrónica y Computación</option>
                                     <option value="Audio y Auriculares">Audio y Auriculares</option>
-                                    <option value="Computación y Oficina">Computación y Oficina</option>
                                     <option value="Herramientas y Jardín">Herramientas y Jardín</option>
                                     <option value="Climatización y Energía">Climatización y Energía</option>
                                 </select>
@@ -1177,19 +1175,17 @@
         function obtenerDatosRepoActual() {
             const cfgLocal = JSON.parse(localStorage.getItem("gh_sync_cfg_hyt") || "{}");
             let usuario = cfgLocal.usuario || CONFIG_SITIO.githubUsuario;
-            let repo = cfgLocal.repo || CONFIG_SITIO.githubRepo;
-
-            if (!usuario && window.location.hostname.endsWith("github.io")) {
-                usuario = window.location.hostname.split(".")[0];
-                const partesRuta = window.location.pathname.split("/").filter(Boolean);
-                if (partesRuta.length > 0) repo = partesRuta[0];
-            }
-            return {
-                usuario,
-                repo,
-                rama: CONFIG_SITIO.githubRama || "main",
-                token: cfgLocal.token || ""
+        // Migra automáticamente productos guardados previamente con nombres de categorías anteriores
+        function normalizarCategoriasCatalogo() {
+            const mapaMigracion = {
+                "Electrónica y TV": "Electrónica y Computación",
+                "Computación y Oficina": "Electrónica y Computación",
+                "Cocina y Electrohogar": "Cocina y Hogar"
             };
+            catalogoProductos = catalogoProductos.map(prod => ({
+                ...prod,
+                categoria: mapaMigracion[prod.categoria] || prod.categoria
+            }));
         }
 
         // Carga pública del catálogo desde GitHub (productos.json) para todos los visitantes
@@ -1207,6 +1203,7 @@
                         const datosNube = await resp.json();
                         if (Array.isArray(datosNube) && datosNube.length > 0) {
                             catalogoProductos = datosNube;
+                            normalizarCategoriasCatalogo();
                             localStorage.setItem("catalogo_hyt_v1", JSON.stringify(catalogoProductos));
                             return;
                         }
@@ -1220,6 +1217,7 @@
             if (guardado) {
                 try {
                     catalogoProductos = JSON.parse(guardado);
+                    normalizarCategoriasCatalogo();
                 } catch (e) {
                     catalogoProductos = [...CATALOGO_PRODUCTOS_BASE];
                 }
