@@ -1175,6 +1175,18 @@
         function obtenerDatosRepoActual() {
             const cfgLocal = JSON.parse(localStorage.getItem("gh_sync_cfg_hyt") || "{}");
             let usuario = cfgLocal.usuario || CONFIG_SITIO.githubUsuario;
+            let repo = cfgLocal.repo || CONFIG_SITIO.githubRepo;
+            const rama = CONFIG_SITIO.githubRama || "main";
+            const token = cfgLocal.token || "";
+
+            if (!usuario && window.location.hostname.endsWith(".github.io")) {
+                usuario = window.location.hostname.split(".")[0];
+                const partesRuta = window.location.pathname.split("/").filter(Boolean);
+                if (partesRuta.length > 0) repo = partesRuta[0];
+            }
+            return { usuario, repo, rama, token };
+        }
+
         // Migra automáticamente productos guardados previamente con nombres de categorías anteriores
         function normalizarCategoriasCatalogo() {
             const mapaMigracion = {
@@ -1366,7 +1378,7 @@
 
                 if (youtubeEmbed) {
                     videoContainer.innerHTML = `
-                        <iframe class="w-full h-full rounded-2xl" src="${youtubeEmbed}" title="Presentación Hogar y Tecnología" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        <iframe class="w-full h-full rounded-2xl" src="${youtubeEmbed}" title="Presentación Hogar y Tecnología" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                     `;
                 } else {
                     videoContainer.innerHTML = `
